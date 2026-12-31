@@ -1064,12 +1064,15 @@ jmStage.addEventListener('touchcancel', () => {
     let mapLocked = true;
 
     function initMap() {
-      const coords = [-7.951778, 112.607444]; // UIN Maulana Malik Ibrahim Malang
+      const coords = [
+      -7.950603547264642,
+       112.60687631511038
+      ]; // Gedung Fakultas Saintek UIN Malang
       try {
         if (typeof L === 'undefined') return;
         mapInstance = L.map('map', {
           center: coords,
-          zoom: 16,
+          zoom: 18,
           scrollWheelZoom: false
         });
         satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
@@ -1088,7 +1091,15 @@ jmStage.addEventListener('touchcancel', () => {
           weight: 3,
           fillColor: '#C78306',
           fillOpacity: 1
-        }).addTo(mapInstance).bindPopup('<strong>UIN Maulana Malik Ibrahim Malang</strong><br/>Jl. Gajayana No. 50, Dinoyo');
+        }).addTo(mapInstance).bindPopup(`
+        <strong>Fakultas Sains dan Teknologi</strong>
+         <br>
+           Gedung B.J. Habibie
+         <br>
+          UIN Maulana Malik Ibrahim Malang
+         <br>
+         Jl. Gajayana No. 50, Dinoyo
+          `);
       } catch (e) {
         document.getElementById('map').innerHTML = '<div class="w-full h-full flex items-center justify-center text-sm text-forest/70 p-6 text-center">Peta interaktif tidak dapat dimuat saat ini. Gunakan tombol Google Maps di bawah untuk membuka lokasi.</div>';
       }
@@ -1124,7 +1135,11 @@ jmStage.addEventListener('touchcancel', () => {
           b.classList.toggle('text-forest/70', !active);
         });
         if (!mapInstance) return;
-        mapInstance.flyTo([-7.951778, 112.607444], z === 'kampus' ? 16 : 13, { duration: 0.9 });
+        mapInstance.flyTo(
+        [-7.950603547264642, 112.60687631511038],
+        z === 'kampus' ? 18 : 13,
+             { duration: 1.2 }
+       );
       });
     });
 
