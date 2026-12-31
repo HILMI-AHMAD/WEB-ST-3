@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ST-3 — Website Kelas</title>
+  <meta name="description" content="Template website profil kelas modern bergaya editorial hangat (HTML, CSS, JavaScript)." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Geist Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="js/tailwind-config.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Leaflet CSS & JS (untuk Peta Interaktif tanpa API key) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="paper-grain antialiased selection:bg-emeraldDeep selection:text-cream">
+
+  <!-- =========================================================
+       PRELOADER / INTRO SPLASH (dapat diputar ulang via tombol Intro)
+       ========================================================= -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-cream flex flex-col items-center justify-center px-6">
+    <div class="flex flex-col items-center text-center max-w-sm">
+      <div class="w-20 h-20 rounded-full border border-forest/15 bg-white shadow-sm flex items-center justify-center mb-6">
+        <!-- Mini SVG Emblem -->
+        <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" aria-hidden="true">
+          <path d="M12 40A20 20 0 1 1 52 40" stroke="#0D4F2E" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M18 42L29 24L38 37L43 30L49 42H18Z" fill="#0A2416"/>
+          <circle cx="43" cy="20" r="4" fill="#C78306"/>
+          <path d="M22 48H42" stroke="#C78306" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="font-mono text-[11px] tracking-[0.26em] uppercase text-emeraldDeep/80 mb-2">
+        UIN MALANG · 2026
+      </p>
+      <h2 class="text-2xl font-bold tracking-tight text-forest mb-5">Sains dan Teknologi 3.</h2>
+      <div class="w-44 h-[2px] bg-forest/10 rounded-full overflow-hidden">
+        <div id="preloaderBar" class="h-full bg-gold animate-loadbar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NAVBAR (fixed + gold scroll progress bar)
+       ========================================================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <!-- Kiri: Brand -->
+      <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-full border border-forest/15 bg-white flex items-center justify-center shadow-sm group-hover:border-gold transition-colors">
+          <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none" aria-hidden="true">
+            <path d="M12 40A20 20 0 1 1 52 40" stroke="#0D4F2E" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M18 42L29 24L38 37L43 30L49 42H18Z" fill="#0A2416"/>
+            <circle cx="43" cy="20" r="4" fill="#C78306"/>
+          </svg>
+        </span>
+        <span class="font-bold tracking-tight text-forest text-[15px] sm:text-base">Sains dan Teknologi 3</span>
+      </a>
+
+      <!-- Tengah: Nav Links (Desktop) -->
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6 lg:gap-8 text-[13.5px] font-medium text-forest/75">
+        <a href="#hero" data-section="hero" class="nav-link active hover:text-forest transition-colors">Beranda</a>
+        <a href="#filosofi" data-section="filosofi" class="nav-link hover:text-forest transition-colors">Identitas</a>
+        <a href="#anggota" data-section="anggota" class="nav-link hover:text-forest transition-colors">Anggota</a>
+        <a href="#program" data-section="program" class="nav-link hover:text-forest transition-colors">Agenda</a>
+        <a href="#jurnal" data-section="jurnal" class="nav-link hover:text-forest transition-colors">Jurnal</a>
+        <a href="#lokasi" data-section="lokasi" class="nav-link hover:text-forest transition-colors">Lokasi</a>
+      </nav>
+
+      <!-- Kanan: Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="replayIntroBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 text-[12.5px] font-mono text-forest/70 hover:text-forest px-2.5 py-1.5 rounded-full hover:bg-forest/5 transition-colors">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          Intro
+        </button>
+        <a href="#anggota" class="inline-flex items-center gap-1.5 rounded-full bg-forest text-cream text-[12.5px] sm:text-[13px] font-semibold px-4 py-2 hover:bg-emeraldDeep transition-colors shadow-sm">
+          <span>36 anggota</span>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-forest/15 bg-white text-forest">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cream/95 backdrop-blur-md border-b border-forest/10 px-5 py-4">
+      <div class="flex flex-col gap-3 text-sm font-medium text-forest">
+        <a href="#hero" class="mobile-nav-link py-1">Beranda</a>
+        <a href="IDENTITAS" class="mobile-nav-link py-1">IDENTITAS</a>
+        <a href="#anggota" class="mobile-nav-link py-1">Anggota</a>
+        <a href="#program" class="mobile-nav-link py-1">Agenda</a>
+        <a href="#jurnal" class="mobile-nav-link py-1">Jurnal</a>
+        <a href="#lokasi" class="mobile-nav-link py-1">Lokasi</a>
+        <button id="replayIntroMobile" type="button" class="text-left font-mono text-xs text-emeraldDeep pt-2 border-t border-forest/10">↻ Putar ulang Intro</button>
+      </div>
+    </div>
+
+    <!-- Gold Scroll Progress Bar -->
+    <div class="h-[2.5px] w-full bg-transparent">
+      <div id="scrollProgress" class="h-full bg-gradient-to-r from-goldDeep via-gold to-goldBright w-0 transition-[width] duration-75"></div>
+    </div>
+  </header>
+
+  <!-- Floating Vertical Navigation Dots (Desktop) -->
+  <aside aria-label="Indikator bagian halaman" class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2.5">
+    <a href="#hero" data-dot="hero" title="Beranda" class="dot-nav-btn active w-2 h-2 rounded-full bg-forest/25 hover:bg-forest/60"></a>
+    <a href="#filosofi" data-dot="filosofi" title="Filosofi" class="dot-nav-btn w-2 h-2 rounded-full bg-forest/25 hover:bg-forest/60"></a>
+    <a href="#anggota" data-dot="anggota" title="Anggota" class="dot-nav-btn w-2 h-2 rounded-full bg-forest/25 hover:bg-forest/60"></a>
+    <a href="#program" data-dot="program" title="Agenda" class="dot-nav-btn w-2 h-2 rounded-full bg-forest/25 hover:bg-forest/60"></a>
+    <a href="#jurnal" data-dot="jurnal" title="Jurnal" class="dot-nav-btn w-2 h-2 rounded-full bg-forest/25 hover:bg-forest/60"></a>
+    <a href="#lokasi" data-dot="lokasi" title="Lokasi" class="dot-nav-btn w-2 h-2 rounded-full bg-forest/25 hover:bg-forest/60"></a>
+  </aside>
+
+  <main>
+    <!-- =========================================================
+         1. HERO (#hero)
+         ========================================================= -->
+    <section id="hero" class="relative min-h-screen pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-10 flex flex-col justify-center">
+      <div class="max-w-7xl mx-auto w-full">
+        <!-- Eyebrow & Status -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-emeraldDeep/20 bg-white/80 px-3.5 py-1.5 text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-emeraldDeep">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            Sains dan Teknologi  · 3 · Angkatan 2026
+          </div>
+          <span class="font-mono text-[11.5px] text-forest/60">
+            Template Profil Kelas · HTML / CSS / JS
+          </span>
+        </div>
+
+        <!-- Giant Editorial Headline -->
+        <div class="mb-8 sm:mb-10">
+          <h1 class="text-[clamp(3.1rem,9.2vw,7.4rem)] font-bold tracking-[-0.04em] leading-[0.94] text-forest">
+            ST-  <span class="text-emeraldDeep">3.</span>
+          </h1>
+          <div class="mt-5 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <p class="max-w-xl text-base sm:text-lg text-forest/75 leading-relaxed">
+              Sebuah Ruang kelas bersama untuk mempelajari bahasa arab mulai dari BAHASA ARAB UMUM, STRUKTUR DAN KOSA KATA BAHASA ARAB dengan memadukan ilmu yang berkembang di zaman sekarang
+            </p>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <button id="toggle3DBtn" type="button" class="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-white px-5 py-2.5 text-sm font-semibold text-forest hover:border-gold hover:text-emeraldDeep transition-all shadow-sm">
+                <i data-lucide="layers" class="w-4 h-4 text-gold"></i>
+                <span id="toggle3DLabel">Urai Kedalaman 3D</span>
+              </button>
+              <a href="#filosofi" class="inline-flex items-center gap-2 rounded-full bg-forest text-cream px-5 py-2.5 text-sm font-semibold hover:bg-emeraldDeep transition-colors shadow-sm">
+                Jelajahi Kelas
+                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Layered Hero Artwork Card -->
+        <div id="heroStage" class="hero-stage relative max-w-6xl mx-auto">
+          <div class="hero-3d-wrap relative rounded-3xl">
+            <!-- Base shadow layer -->
+            <div class="hero-layer layer-base relative overflow-hidden rounded-3xl border border-forest/15 bg-white shadow-xl aspect-[16/9] sm:aspect-[21/10]">
+              <img
+                src="IMG_9947.jpg"
+                alt="Ilustrasi arsitektur editorial hijau hutan dan emas"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-forest/10 to-transparent"></div>
+            </div>
+
+            <!-- Middle Floating Frame Layer -->
+            <div class="hero-layer layer-mid hidden sm:flex absolute left-6 bottom-6 right-6 items-end justify-between gap-4 pointer-events-none">
+              <div class="bg-cream/90 backdrop-blur-md border border-forest/10 rounded-2xl px-5 py-3.5 shadow-lg max-w-sm">
+                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-goldDeep mb-1">Fakultas Sains & Teknologi</p>
+                <p class="text-sm font-semibold text-forest">UIN Maulana Malik Ibrahim Malang</p>
+              </div>
+              <div class="bg-forest/90 backdrop-blur-md text-cream rounded-2xl px-5 py-3.5 shadow-lg text-right">
+                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-goldBright mb-0.5">Arsip Aktif</p>
+                <p class="text-sm font-mono font-semibold">Semester 01 — 08</p>
+              </div>
+            </div>
+
+            <!-- Top Floating Badge Layer (visible prominently on 3D explode) -->
+            <div class="hero-layer layer-top hidden sm:flex absolute -top-4 right-6 items-center gap-2 rounded-full bg-gold text-cream px-4 py-1.5 font-mono text-[11px] font-medium shadow-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-cream"></span>
+              LANGUAGE CENTER
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Stats Row -->
+        <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 border-t border-forest/10 pt-8">
+          <div class="px-2">
+            <p class="font-mono text-2xl sm:text-3xl font-semibold text-forest">36</p>
+            <p class="text-xs sm:text-sm text-forest/65 mt-0.5">Anggota dan wali kelas</p>
+          </div>
+          <div class="px-2">
+            <p class="font-mono text-2xl sm:text-3xl font-semibold text-forest">05</p>
+            <p class="text-xs sm:text-sm text-forest/65 mt-0.5">Pengurus</p>
+          </div>
+          <div class="px-2">
+            <p class="font-mono text-2xl sm:text-3xl font-semibold text-forest">05</p>
+            <p class="text-xs sm:text-sm text-forest/65 mt-0.5">Hari masuk</p>
+          </div>
+          <div class="px-2">
+            <p class="font-mono text-2xl sm:text-3xl font-semibold text-emeraldDeep">2026</p>
+            <p class="text-xs sm:text-sm text-forest/65 mt-0.5">Tahun Angkatan</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. FILOSOFI (#filosofi)
+         ========================================================= -->
+    <section id="filosofi" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-forest/10">
+      <div class="max-w-7xl mx-auto">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-emeraldDeep mb-4">01 · Filosofi & Identitas</p>
+
+        <!-- Scroll-Reveal Big Statement -->
+        <div class="max-w-4xl mb-14">
+          <p id="scrollRevealText" class="text-[clamp(1.65rem,3.4vw,2.9rem)] font-semibold tracking-[-0.025em] leading-[1.22] text-forest">
+            Dibangun dari semangat belajar bersama di lingkungan Sains dan Teknologi , ruang ini menyimpan cerita perjalanan, karya, dan kebersamaan kita sebagai satu kelas yang saling mendukung.
+          </p>
+        </div>
+
+        <!-- Two Column Meaning -->
+        <div class="grid md:grid-cols-2 gap-6 mb-24">
+          <div class="rounded-3xl bg-white border border-forest/10 p-7 sm:p-9 shadow-sm">
+            <span class="font-mono text-xs text-goldDeep tracking-[0.18em] uppercase">Nilai Pertama</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-forest mt-2 mb-3">Lintas Prodi.</h3>
+            <p class="text-forest/70 leading-relaxed text-[15px]">
+              Enam jurusan berbeda—Matematika, Biologi, Kimia, Informatika, Arsitektur, dan PSI—duduk di satu ruang yang sama. Dari saling bantu hafalan mufrodat, tugas hiwar, sampai diskusi santai, semuanya terasa ringan saat dijalani bareng.
+            </p>
+          </div>
+          <div class="rounded-3xl bg-white border border-forest/10 p-7 sm:p-9 shadow-sm">
+            <span class="font-mono text-xs text-emeraldDeep tracking-[0.18em] uppercase">Nilai Kedua</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-forest mt-2 mb-3">Istiqamah.</h3>
+            <p class="text-forest/70 leading-relaxed text-[15px]">
+              Memadukan pola pikir logis khas anak Saintek dengan ketekunan mempelajari bahasa Arab setiap hari. Bukan sekadar mengejar nilai ujian PKPBA, tetapi membangun kebiasaan belajar yang terus dibawa ke perjalanan kuliah berikutnya.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bedah Filosofi Logo (Sticky SVG + Layer Switcher) -->
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-24">
+          <!-- Kiri Sticky SVG -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28">
+            <div class="rounded-3xl bg-white border border-forest/10 p-7 sm:p-9 shadow-sm flex flex-col items-center">
+              <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-forest/55 mb-5">Bedah Elemen Logo (Interaktif)</p>
+              <div class="w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+                <svg id="philosophySvg" viewBox="0 0 220 220" class="w-full h-full" fill="none" aria-label="Logo geometris kelas">
+                  <!-- Layer 4: Setengah Lingkaran / Bingkai -->
+                  <g id="svg-lingkaran" class="logo-part">
+                    <path d="M36 142A74 74 0 1 1 184 142" stroke="#0D4F2E" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M52 142A58 58 0 1 1 168 142" stroke="#C78306" stroke-width="2.5" stroke-dasharray="6 8" stroke-linecap="round"/>
+                  </g>
+                  <!-- Layer 1: Pegunungan -->
+                  <g id="svg-gunung" class="logo-part">
+                    <path d="M54 144L95 78L128 126L146 102L170 144H54Z" fill="#0A2416"/>
+                    <path d="M95 78L110 101L97 104L86 92L95 78Z" fill="#FAF9F5" opacity="0.28"/>
+                  </g>
+                  <!-- Layer 2: Sirkuit / Titik Node -->
+                  <g id="svg-sirkuit" class="logo-part">
+                    <circle cx="146" cy="68" r="10" fill="#DF960A"/>
+                    <path d="M110 42V58M110 58L124 72M146 78V96" stroke="#C78306" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle cx="110" cy="42" r="4" fill="#0D4F2E"/>
+                  </g>
+                  <!-- Layer 3: Fondasi / Tangan Penopang -->
+                  <g id="svg-fondasi" class="logo-part">
+                    <path d="M46 158C72 174 148 174 174 158" stroke="#0D4F2E" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M68 178C88 188 132 188 152 178" stroke="#C78306" stroke-width="4.5" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Layer Buttons -->
+              <div id="logoTabBtns" class="mt-6 flex flex-wrap justify-center gap-2">
+                <button data-layer="all" class="logo-tab px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-forest text-cream transition-colors">Utuh</button>
+                <button data-layer="gunung" class="logo-tab px-3 py-1.5 rounded-full text-xs font-mono font-medium border border-forest/15 bg-cream text-forest hover:border-gold transition-colors">01</button>
+                <button data-layer="sirkuit" class="logo-tab px-3 py-1.5 rounded-full text-xs font-mono font-medium border border-forest/15 bg-cream text-forest hover:border-gold transition-colors">02</button>
+                <button data-layer="fondasi" class="logo-tab px-3 py-1.5 rounded-full text-xs font-mono font-medium border border-forest/15 bg-cream text-forest hover:border-gold transition-colors">03</button>
+                <button data-layer="lingkaran" class="logo-tab px-3 py-1.5 rounded-full text-xs font-mono font-medium border border-forest/15 bg-cream text-forest hover:border-gold transition-colors">04</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kanan Penjelasan -->
+          <div class="lg:col-span-7 space-y-4">
+            <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-forest mb-6">
+              Empat elemen dalam <span class="text-emeraldDeep">satu identitas.</span>
+            </h2>
+
+            <button type="button" data-select-layer="gunung" class="logo-desc-card w-full text-left rounded-2xl border border-forest/10 bg-white p-6 hover:border-gold transition-all shadow-sm">
+              <div class="flex items-start gap-4">
+                <span class="font-mono text-xs font-semibold text-goldDeep bg-gold/10 px-2.5 py-1 rounded-md shrink-0">01</span>
+                <div>
+                  <h4 class="text-lg font-bold text-forest">Pegunungan — Target & Ketekunan</h4>
+                  <p class="text-sm text-forest/70 mt-1 leading-relaxed">Melambangkan semangat bertumbuh dan proses mendaki yang tidak selalu rata—dari tugas dasar semester awal hingga proyek besar di semester akhir.</p>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" data-select-layer="sirkuit" class="logo-desc-card w-full text-left rounded-2xl border border-forest/10 bg-white p-6 hover:border-gold transition-all shadow-sm">
+              <div class="flex items-start gap-4">
+                <span class="font-mono text-xs font-semibold text-goldDeep bg-gold/10 px-2.5 py-1 rounded-md shrink-0">02</span>
+                <div>
+                  <h4 class="text-lg font-bold text-forest">Jalur Node — Logika & Teknologi</h4>
+                  <p class="text-sm text-forest/70 mt-1 leading-relaxed">Merepresentasikan keterhubungan ide, baris kode, dan jaringan pertemanan antar mahasiswa Informatika yang saling menguatkan.</p>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" data-select-layer="fondasi" class="logo-desc-card w-full text-left rounded-2xl border border-forest/10 bg-white p-6 hover:border-gold transition-all shadow-sm">
+              <div class="flex items-start gap-4">
+                <span class="font-mono text-xs font-semibold text-goldDeep bg-gold/10 px-2.5 py-1 rounded-md shrink-0">03</span>
+                <div>
+                  <h4 class="text-lg font-bold text-forest">Lengkung Penopang — Gotong Royong</h4>
+                  <p class="text-sm text-forest/70 mt-1 leading-relaxed">Menggambarkan solidaritas dan kepedulian antar anggota kelas—hadir sebagai tim yang saling membantu, bukan berkompetisi sendiri.</p>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" data-select-layer="lingkaran" class="logo-desc-card w-full text-left rounded-2xl border border-forest/10 bg-white p-6 hover:border-gold transition-all shadow-sm">
+              <div class="flex items-start gap-4">
+                <span class="font-mono text-xs font-semibold text-goldDeep bg-gold/10 px-2.5 py-1 rounded-md shrink-0">04</span>
+                <div>
+                  <h4 class="text-lg font-bold text-forest">Setengah Lingkaran — Payung Kebersamaan</h4>
+                  <p class="text-sm text-forest/70 mt-1 leading-relaxed">Menaungi seluruh perbedaan minat dan latar belakang dalam satu harmoni, dibiarkan terbuka agar dampak baiknya terus meluas.</p>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Konteks Kampus & Dosen Wali -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="rounded-3xl border border-forest/10 bg-creamSoft p-7 sm:p-8 flex items-start gap-5">
+            <div class="w-12 h-12 rounded-2xl bg-emeraldDeep text-cream flex items-center justify-center shrink-0">
+              <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-emeraldDeep mb-1">Rumah Akademik</p>
+              <h4 class="text-lg font-bold text-forest">Teknik Informatika — Fakultas Saintek</h4>
+              <p class="text-sm text-forest/70 mt-1.5 leading-relaxed">Universitas Islam Negeri Maulana Malik Ibrahim Malang · Jl. Gajayana No. 50, Dinoyo, Kota Malang.</p>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-forest/10 bg-white p-7 sm:p-8 flex items-center gap-5">
+        <img
+          src="dosen.png"
+          alt="Foto dosen wali"
+          class="w-20 h-20 rounded-2xl object-cover object-top shrink-0"
+          >
+          <div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-goldDeep mb-1">Dosen Wali / Pembimbing</p>
+          <h4 class="text-lg font-bold text-forest">Rifqi Abroqiyah, <M class="Pd">M.Pd</M></h4>
+           <p class="text-sm font-mono text-forest/60 mt-1">NIP. 198602202024212023</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. DIVISI & ANGGOTA (#anggota) — Trading Card + Filter
+         ========================================================= -->
+    <section id="anggota" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 bg-creamSoft/60 border-t border-forest/10">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-emeraldDeep mb-3">02 · Struktur & Pengurus</p>
+            <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-forest">
+              Enam Prodi, <span class="text-emeraldDeep">38 Anggota.</span>
+            </h2>
+          </div>
+          <p class="text-sm text-forest/65 max-w-md">
+            Gunakan template kartu ini untuk menampilkan pengurus atau teman sekelasmu. Semua slot tinggal diganti nama dan fotonya pada array <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-forest/10">MEMBERS</code> di bagian script.
+          </p>
+        </div>
+
+        <!-- Division Filter Tabs -->
+        <div id="divisionFilters" class="flex flex-wrap gap-2 mb-10"></div>
+
+        <!-- Two Column: Sticky Preview Card + 3-Col Grid -->
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Sticky Preview -->
+          <div class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-28">
+            <div class="rounded-3xl bg-white border border-forest/10 p-5 sm:p-6 shadow-sm">
+              <div id="previewCardWrap" class="preview-tilt relative rounded-2xl overflow-hidden aspect-[4/5] p-5 flex flex-col justify-between text-white shadow-lg starburst-matematika">
+                <div class="gloss-overlay absolute inset-0"></div>
+                <div class="relative z-10 flex items-center justify-between">
+                  <span id="prevBadge" class="font-mono text-[10px] tracking-[0.18em] uppercase bg-black/25 backdrop-blur-sm px-2.5 py-1 rounded-full">MAT · 01</span>
+                  <span id="prevYear" class="font-mono text-[11px] opacity-85">'26</span>
+                </div>
+
+                <!-- Avatar / Emblem Slot -->
+                <div class="relative z-10 flex flex-col items-center justify-center my-auto text-center">
+                  <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-white/15 border border-white/30 backdrop-blur-sm flex items-center justify-center mb-4 shadow-inner">
+                    <span id="prevInitial" class="font-mono text-3xl sm:text-4xl font-semibold tracking-tight">BPH</span>
+                  </div>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.2em] opacity-80">Slot Foto & Profil</p>
+                </div>
+
+                <div class="relative z-10 bg-black/25 backdrop-blur-sm rounded-xl p-3.5 border border-white/15">
+                  <h3 id="prevName" class="text-lg sm:text-xl font-bold leading-snug">[Nama Anggota]</h3>
+                  <p id="prevRole" class="text-xs sm:text-sm text-white/85 mt-0.5">Ketua Kelas</p>
+                </div>
+              </div>
+
+              <!-- Controls under preview -->
+              <div class="mt-4 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button id="prevMemberBtn" type="button" aria-label="Anggota sebelumnya" class="w-9 h-9 rounded-full border border-forest/15 flex items-center justify-center text-forest hover:border-gold transition-colors">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                  </button>
+                  <span id="memberCounter" class="font-mono text-xs text-forest/75 px-2 min-w-[60px] text-center">01 / 15</span>
+                  <button id="nextMemberBtn" type="button" aria-label="Anggota berikutnya" class="w-9 h-9 rounded-full border border-forest/15 flex items-center justify-center text-forest hover:border-gold transition-colors">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button id="glossyToggleBtn" type="button" class="px-3 py-1.5 rounded-full border border-forest/15 text-xs font-mono font-medium text-forest hover:border-gold transition-colors">
+                    Glossy
+                  </button>
+                  <button id="memberDetailBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-forest text-cream text-xs font-semibold hover:bg-emeraldDeep transition-colors">
+                    Detail
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 3-Column Card Grid -->
+          <div id="memberGrid" class="lg:col-span-7 xl:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. PROGRAM / AGENDA & TIMELINE (#program)
+         ========================================================= -->
+    <section id="program" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-forest/10 overflow-hidden">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-emeraldDeep mb-3">03 · Agenda & Program</p>
+            <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-forest">
+              Enam pilar <span class="text-emeraldDeep">kegiatan kelas.</span>
+            </h2>
+          </div>
+
+          <!-- Gallery Nav Controls -->
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span id="programCounter" class="font-mono text-xs text-forest/65 mr-1">01 / 06</span>
+            <button id="progPrev" type="button" aria-label="Agenda sebelumnya" class="w-10 h-10 rounded-full border border-forest/15 bg-white flex items-center justify-center text-forest hover:border-gold transition-colors">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+            <button id="progNext" type="button" aria-label="Agenda berikutnya" class="w-10 h-10 rounded-full bg-forest text-cream flex items-center justify-center hover:bg-emeraldDeep transition-colors">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Scrolling Cards Track -->
+        <div id="programTrack" class="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-6 -mx-4 px-4 sm:mx-0 sm:px-0"></div>
+
+        <!-- Timeline 6 Minggu / Fase -->
+        <div class="mt-16 pt-12 border-t border-forest/10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.18em] text-goldDeep mb-1">Linimasa 6 Fase</p>
+              <h3 class="text-2xl sm:text-3xl font-bold text-forest">Ritme Semester & Kegiatan</h3>
+            </div>
+            <p class="font-mono text-xs text-forest/60">Agustus 2026 — Januari 2027</p>
+          </div>
+
+          <div id="timelineTabs" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 mb-6"></div>
+
+          <div id="timelineDetail" class="rounded-3xl bg-white border border-forest/10 p-6 sm:p-8 shadow-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. JURNAL & GALERI (#jurnal) — Polaroid Stack + Arsip
+         ========================================================= -->
+    <section id="jurnal" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 bg-creamSoft/60 border-t border-forest/10">
+      <div class="max-w-7xl mx-auto">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-emeraldDeep mb-3">04 · Jurnal & Dokumentasi</p>
+        <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-forest mb-12">
+          Catatan momen <span class="text-emeraldDeep">di perjalanan.</span>
+        </h2>
+
+        <!-- Polaroid Stack Showcase -->
+        <div class="grid lg:grid-cols-12 gap-10 items-center mb-20">
+          <div class="lg:col-span-6 relative h-[320px] sm:h-[380px] flex items-center justify-center">
+            <div id="polaroidStack" class="relative w-full max-w-md h-full"></div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <span id="polTag" class="inline-block font-mono text-[11px] uppercase tracking-[0.18em] text-goldDeep bg-gold/10 px-3 py-1 rounded-full mb-4">Sorotan 01</span>
+            <h3 id="polTitle" class="text-2xl sm:text-4xl font-bold text-forest tracking-tight mb-3">Hari Pertama & Kumpul Perdana</h3>
+            <p id="polDate" class="font-mono text-xs text-forest/55 mb-4">Agustus 2026 · Kampus I</p>
+            <p id="polDesc" class="text-forest/75 leading-relaxed mb-7 max-w-lg">
+              Dokumentasi awal pertemuan kelas dan diskusi penyusunan struktur pengurus. Ganti foto-foto ini dengan potret kebersamaan kelasmu yang sebenarnya.
+            </p>
+            <div class="flex items-center gap-3">
+              <button id="polPrevBtn" type="button" aria-label="Foto sebelumnya" class="w-11 h-11 rounded-full border border-forest/15 bg-white flex items-center justify-center text-forest hover:border-gold transition-colors">
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+              </button>
+              <button id="polNextBtn" type="button" aria-label="Foto berikutnya" class="w-11 h-11 rounded-full bg-forest text-cream flex items-center justify-center hover:bg-emeraldDeep transition-colors">
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+              </button>
+              <span id="polCounter" class="font-mono text-xs text-forest/65 ml-2">01 / 04</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arsip Kegiatan Grid + Filter -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+            <h3 class="text-2xl sm:text-3xl font-bold text-forest">Arsip Kegiatan</h3>
+            <div id="journalFilters" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="journalGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. LOKASI (#lokasi) — Leaflet Map (ArcGIS Tiles)
+         ========================================================= -->
+    <section id="lokasi" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-forest/10">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-emeraldDeep mb-3">05 · Basecamp & Lokasi</p>
+            <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-forest">
+              Kampus I, <span class="text-emeraldDeep">Dinoyo.</span>
+            </h2>
+            <p class="text-sm sm:text-base text-forest/70 mt-3 max-w-xl">
+              Jl. Gajayana No. 50, Dinoyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144.
+            </p>
+          </div>
+
+          <!-- Segmented Map Controls -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex rounded-full bg-creamSoft p-1 border border-forest/10">
+              <button type="button" data-mapstyle="satelit" class="map-style-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-forest text-cream transition-all">Satelit</button>
+              <button type="button" data-mapstyle="peta" class="map-style-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-forest/70 hover:text-forest transition-all">Peta</button>
+            </div>
+
+            <div class="inline-flex rounded-full bg-creamSoft p-1 border border-forest/10">
+              <button type="button" data-mapzoom="kampus" class="map-zoom-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-forest text-cream transition-all">Kampus</button>
+              <button type="button" data-mapzoom="kota" class="map-zoom-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-forest/70 hover:text-forest transition-all">Malang</button>
+            </div>
+
+            <button id="toggleMapLockBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-forest/15 bg-white text-xs font-semibold text-forest hover:border-gold transition-colors">
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-goldDeep"></i>
+              <span id="mapLockLabel">Geser Peta</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Map Container -->
+        <div class="relative rounded-3xl overflow-hidden border border-forest/15 shadow-md bg-creamSoft">
+          <div id="map" class="w-full h-[380px] sm:h-[460px] map-locked z-10"></div>
+
+          <!-- Floating Bottom Info Bar -->
+          <div class="absolute left-4 right-4 bottom-4 z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-cream/95 backdrop-blur-md border border-forest/10 p-4 shadow-lg">
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm">
+              <span class="font-mono font-medium text-forest">7°57'06.4"S · 112°36'26.8"E</span>
+              <span class="text-forest/65 hidden md:inline">Fakultas Saintek · UIN Malang</span>
+            </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=-7.951778,112.607444"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-1.5 rounded-full bg-forest text-cream text-xs font-semibold px-4 py-2 hover:bg-emeraldDeep transition-colors shrink-0"
+            >
+              Google Maps
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="bg-forest text-cream pt-20 pb-10 px-4 sm:px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-10 pb-14 border-b border-cream/15">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-goldBright mb-4">Penutup</p>
+          <h2 class="text-4xl sm:text-6xl font-bold tracking-[-0.03em] leading-[1.05]">
+            Sampai jumpa di <span class="text-goldBright">kelas kita.</span>
+          </h2>
+          <p class="text-cream/70 mt-5 max-w-lg leading-relaxed text-[15px]">
+            Template ini siap kamu modifikasi sesuka hati—ganti warna, nama divisi, foto dokumentasi, dan tautan media sosial untuk kelasmu.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full border border-cream/20 flex items-center justify-center bg-white/5">
+            <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" aria-hidden="true">
+              <path d="M12 40A20 20 0 1 1 52 40" stroke="#DF960A" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M18 42L29 24L38 37L43 30L49 42H18Z" fill="#FAF9F5"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-bold text-sm">Informatika A</p>
+            <p class="font-mono text-[11px] text-cream/60">× UIN Malang '26</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contacts Row -->
+      <div class="py-8 flex flex-wrap items-center justify-between gap-4 border-b border-cream/15">
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="https://www.instagram.com/st.3_26.27?knvt=cXRyanFvNGY4N28w" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-cream/20 px-4 py-2 text-xs sm:text-sm hover:border-goldBright hover:text-goldBright transition-colors">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            @st.3_26.27
+          </a>
+        <a href="https://ppb.uin-malang.ac.id/alh/istima/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-cream/20 px-4 py-2 text-xs sm:text-sm hover:border-goldBright hover:text-goldBright transition-colors">
+            <i data-lucide="headphones" class="w-4 h-4"></i>
+            Audio Istima'
+          </a>
+          <a href="https://drive.google.com/drive/folders/1oVXOkjXe6v6ZoL5zG37CnfyT_skuG4Sw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-white/5 px-4 py-2 text-xs sm:text-sm hover:border-goldBright hover:text-goldBright transition-colors">
+            <i data-lucide="folder-open" class="w-4 h-4"></i>
+            Dokumentasi Kelas
+          </a>
+        </div>
+
+        <a href="#hero" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-cream/80 hover:text-goldBright transition-colors">
+          Kembali ke atas
+          <i data-lucide="arrow-up" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Monospace Bottom Credits -->
+      <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] text-cream/50">
+        <p>Template Web Profil Kelas · Dibangun dengan HTML, Tailwind CSS & JavaScript</p>
+        <p>UIN Maulana Malik Ibrahim Malang · Angkatan 2026</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL: DETAIL ANGGOTA
+       ========================================================= -->
+  <div id="memberModal" class="modal-backdrop fixed inset-0 z-[80] bg-forest/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-panel relative w-full max-w-lg rounded-3xl bg-cream border border-forest/15 shadow-2xl overflow-hidden">
+      <div id="modalBanner" class="h-32 p-5 flex items-start justify-between text-white starburst-matematika">
+        <span id="modalDivBadge" class="font-mono text-[11px] uppercase tracking-[0.18em] bg-black/25 px-3 py-1 rounded-full">MAT · 01</span>
+        <button id="closeMemberModal" type="button" aria-label="Tutup modal" class="w-9 h-9 rounded-full bg-black/25 hover:bg-black/40 flex items-center justify-center text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-6 sm:p-7 -mt-8 relative">
+        <div class="w-16 h-16 rounded-2xl bg-forest text-cream font-mono font-bold text-lg flex items-center justify-center border-4 border-cream shadow-md mb-4" id="modalInitial">BPH</div>
+        <h3 id="modalName" class="text-2xl font-bold text-forest">[Nama Anggota]</h3>
+        <p id="modalRole" class="text-sm font-medium text-emeraldDeep mt-0.5">Ketua Kelas</p>
+        <p id="modalBio" class="text-sm text-forest/75 mt-4 leading-relaxed"></p>
+        <div class="mt-5 pt-5 border-t border-forest/10">
+          <p class="font-mono text-[10.5px] uppercase tracking-[0.18em] text-forest/55 mb-2.5">Fokus & Peran</p>
+          <ul id="modalTasks" class="space-y-1.5 text-sm text-forest/80"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: DETAIL ARSIP JURNAL
+       ========================================================= -->
+<div id="journalModal" class="modal-backdrop fixed inset-0 z-[80] bg-forest/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-panel relative w-full max-w-xl rounded-3xl bg-cream border border-forest/15 shadow-2xl overflow-hidden">
+      <div class="relative aspect-[16/10] bg-black overflow-hidden">
+        <img id="jmImage" src="" alt="" class="w-full h-full object-contain" />
+        <video id="jmVideo" controls playsinline class="hidden w-full h-full object-contain bg-black"></video>
+        <button id="closeJournalModal" type="button" aria-label="Tutup modal arsip" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-forest/75 hover:bg-forest text-cream flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <button id="jmPrev" type="button" aria-label="Sebelumnya" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-forest/75 hover:bg-forest text-cream flex items-center justify-center transition-colors">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button id="jmNext" type="button" aria-label="Berikutnya" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-forest/75 hover:bg-forest text-cream flex items-center justify-center transition-colors">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+        <span id="jmCounter" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-10 font-mono text-[11px] bg-black/60 text-white px-3 py-1 rounded-full">01 / 01</span>
+      </div>
+      <div class="p-6 sm:p-7">
+        <div class="flex items-center gap-3 mb-2">
+          <span id="jmCat" class="font-mono text-[11px] uppercase tracking-[0.16em] text-goldDeep bg-gold/10 px-2.5 py-0.5 rounded-full"></span>
+          <span id="jmDate" class="font-mono text-xs text-forest/55"></span>
+        </div>
+        <h3 id="jmTitle" class="text-2xl font-bold text-forest mb-2"></h3>
+        <p id="jmDesc" class="text-sm text-forest/75 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    <div class="rounded-full bg-forest text-cream px-5 py-2.5 text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2 border border-gold/40">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-goldBright"></i>
+      <span id="toastText">Berhasil disalin!</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT — DATA MUDAH DIEDIT UNTUK KELASMU
+       ========================================================= -->
+  <script src="js/script.js"></script>
+  <script src="js/kas.js"></script>
+  <script src="js/flip.js"></script>
+  <script src="js/naga.js"></script>
+</body>
+</html>

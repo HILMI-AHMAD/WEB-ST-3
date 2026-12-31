@@ -1,0 +1,361 @@
+
+    :root {
+      --bg: #FAF9F5;
+      --surface: #FFFFFF;
+      --ink: #0A2416;
+      --emerald: #0D4F2E;
+      --gold: #C78306;
+      --gold-bright: #DF960A;
+      --gold-deep: #B57505;
+      --muted: #5A6B60;
+      --line: rgba(10, 36, 22, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Grain texture subtle overlay */
+    .paper-grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.025;
+      background-image: radial-gradient(rgba(10, 36, 22, 0.7) 0.6px, transparent 0.6px);
+      background-size: 6px 6px;
+    }
+
+    /* Preloader */
+    #preloader {
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #preloader.hidden-splash {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes loadBar {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    .animate-loadbar {
+      transform-origin: left center;
+      animation: loadBar 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Navbar transition */
+    #navbar.scrolled {
+      background-color: rgba(250, 249, 245, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Hero 3D Exploded Layers */
+    .hero-stage {
+      perspective: 1400px;
+    }
+    .hero-3d-wrap {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-stage.exploded .hero-3d-wrap {
+      transform: rotateX(18deg) rotateY(-14deg) scale(0.92);
+    }
+    .hero-layer {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.85s ease, opacity 0.6s ease;
+      transform-style: preserve-3d;
+    }
+    .hero-stage.exploded .layer-base {
+      transform: translateZ(-50px) translateY(20px);
+      box-shadow: 0 30px 70px rgba(10, 36, 22, 0.16);
+    }
+    .hero-stage.exploded .layer-mid {
+      transform: translateZ(35px) translateY(-10px);
+      box-shadow: 0 25px 50px rgba(10, 36, 22, 0.18);
+    }
+    .hero-stage.exploded .layer-top {
+      transform: translateZ(95px) translateY(-24px);
+      box-shadow: 0 20px 45px rgba(10, 36, 22, 0.22);
+    }
+
+    /* Scroll reveal words */
+    .reveal-word {
+      opacity: 0.18;
+      transition: opacity 0.35s ease, color 0.35s ease;
+    }
+    .reveal-word.lit {
+      opacity: 1;
+    }
+
+    /* Interactive Logo SVG Highlight */
+    .logo-part {
+      transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+      transform-origin: center;
+    }
+    .logo-dim {
+      opacity: 0.16 !important;
+      filter: grayscale(1);
+    }
+    .logo-focus {
+      opacity: 1 !important;
+      filter: drop-shadow(0 8px 18px rgba(13, 79, 46, 0.24));
+    }
+
+    /* Collectible Member Card Starburst */
+    .starburst-bph {
+    /* Glassmorphism iOS-Style Cards per Prodi */
+.starburst-matematika,
+.starburst-biologi,
+.starburst-kimia,
+.starburst-informatika,
+.starburst-arsitektur,
+.starburst-psi {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 32px rgba(10, 36, 22, 0.16);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.35s ease;
+}
+
+/* Kilau kaca halus yang menyapu saat hover (ala iOS) */
+.starburst-matematika::after,
+.starburst-biologi::after,
+.starburst-kimia::after,
+.starburst-informatika::after,
+.starburst-arsitektur::after,
+.starburst-psi::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.28) 49%,
+    rgba(255, 255, 255, 0.08) 54%,
+    transparent 65%
+  );
+  transform: translateX(-65%) rotate(8deg);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.member-tile:hover > div:first-child::after,
+#previewCardWrap:hover::after {
+  transform: translateX(65%) rotate(8deg);
+}
+
+/* Efek angkat halus saat kartu disentuh kursor */
+.member-tile {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+}
+.member-tile:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 18px 34px rgba(10, 36, 22, 0.14);
+}
+
+/* Warna Kaca Tiap Prodi */
+.starburst-matematika {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.38), transparent 45%),
+    linear-gradient(135deg, rgba(244, 114, 78, 0.88), rgba(185, 58, 34, 0.82));
+}
+.starburst-biologi {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.38), transparent 45%),
+    linear-gradient(135deg, rgba(52, 211, 153, 0.86), rgba(13, 118, 78, 0.84));
+}
+.starburst-kimia {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.38), transparent 45%),
+    linear-gradient(135deg, rgba(244, 114, 182, 0.86), rgba(180, 42, 108, 0.82));
+}
+.starburst-informatika {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.40), transparent 45%),
+    linear-gradient(135deg, rgba(96, 165, 250, 0.88), rgba(29, 78, 186, 0.84));
+}
+.starburst-arsitektur {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.38), transparent 45%),
+    linear-gradient(135deg, rgba(251, 191, 36, 0.88), rgba(180, 102, 8, 0.84));
+}
+.starburst-psi {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.38), transparent 45%),
+    linear-gradient(135deg, rgba(167, 139, 250, 0.88), rgba(91, 33, 182, 0.84));
+}
+    }
+
+    /* Glossy Holographic Foil Effect */
+    .gloss-overlay {
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: linear-gradient(
+        118deg,
+        transparent 18%,
+        rgba(255,255,255,0.08) 34%,
+        rgba(255,255,255,0.42) 48%,
+        rgba(223,150,10,0.22) 56%,
+        rgba(255,255,255,0.06) 66%,
+        transparent 80%
+      );
+      mix-blend-mode: screen;
+    }
+    .card-glossy .gloss-overlay {
+      opacity: 1;
+      background-position: var(--mx, 50%) var(--my, 50%);
+    }
+    .preview-tilt {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, box-shadow 0.35s ease;
+    }
+
+    /* Horizontal scrollbar hide for gallery */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Polaroid stack transitions */
+    .polaroid-card {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.4s ease;
+    }
+
+    /* Leaflet custom aesthetic */
+    .leaflet-container {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #E8E5DA;
+    }
+    .map-locked {
+      pointer-events: none;
+    }
+
+    /* Floating vertical nav dots */
+    .dot-nav-btn {
+      transition: all 0.25s ease;
+    }
+    .dot-nav-btn.active {
+      background-color: var(--gold);
+      height: 1.5rem;
+    }
+
+    /* Modal animations */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Active nav underline */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+/* Daftar anggota punya scroll sendiri */
+#memberGrid {
+  max-height: 75vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  align-content: start;
+  padding: 4px 8px 4px 4px;
+}
+  #filosofi .lg\:grid-cols-12:has(.logo-tab) {
+  display: none;
+}
+@media (max-width: 640px) {
+  /* daftar anggota: scroll tidak "terjebak" */
+  #memberGrid { max-height: 70vh; overscroll-behavior: auto; }
+
+  /* tabel kas lebih ringkas, nama tetap terlihat saat digeser */
+  html #kas th, html #kas td { padding: .5rem .6rem; font-size: .75rem; }
+  html #kas th:first-child, html #kas td:first-child { display: none; }
+  html #kas th:nth-child(2), html #kas td:nth-child(2) {
+    position: sticky;
+    left: 0;
+    min-width: 130px;
+    max-width: 130px;
+    white-space: normal;
+  }
+  html #kas td:nth-child(2) { background: #fff; z-index: 1; }
+  html #kas th:nth-child(2) { z-index: 3; }
+}
+/* Jilid spiral album */
+#polaroidStack::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: -16px;
+  width: 44px;
+  z-index: 50;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='28'%3E%3Ccircle cx='32' cy='14' r='6' fill='%23222'/%3E%3Crect x='3' y='10' width='31' height='8' rx='4' fill='%23d5d9d7' stroke='%23777f7b'/%3E%3Crect x='7' y='12' width='23' height='2' rx='1' fill='white'/%3E%3C/svg%3E") left top / 44px 28px repeat-y;
+  background-repeat: round;
+}
+
+/* beri ruang agar foto tidak tertutup cincin */
+#polaroidStack .polaroid-card {
+  padding-left: 40px;
+}
+/* === Gaya kaca === */
+body {
+  background:
+    radial-gradient(circle at 10% 20%, rgba(96,165,250,.28), transparent 35%),
+    radial-gradient(circle at 90% 45%, rgba(52,211,153,.25), transparent 35%),
+    radial-gradient(circle at 30% 85%, rgba(199,131,6,.18), transparent 35%),
+    #FAF9F5;
+  background-attachment: fixed;
+}
+section.bg-cream, section.bg-creamSoft, section.bg-white {
+  background-color: transparent !important;
+}
+#navbar, .rounded-3xl.bg-white, .rounded-2xl.bg-white {
+  background-color: rgba(255,255,255,.45) !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: 0 8px 32px rgba(10,36,22,.10);
+}
