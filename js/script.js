@@ -136,6 +136,69 @@ const KODE = {
       { id: 6, cat: 'Akademik', date: 'Des 2026', title: 'Foto Akhir Semester', desc: 'Dokumentasi resmi penutupan semester di depan Pusat Pengembangan Bahasa.', img: 'images/akhir semester.jpg', placeholder: false }
     ];
 
+    /* ==================================================
+   GALERI FOTO ARSIP KEGIATAN ST-3
+   ================================================== */
+
+const albumST3 = {
+
+  // 1. Foto Bersama Depan Rektorat
+  1: ['rektorat', 7],
+
+  // 2. Semarak Hari Bahasa
+  2: ['haribahasa', 4],
+
+  // 3. Istighotsah Bersama
+  3: ['istighotsah', 4],
+
+  // 4. Anta Fest
+  4: [
+    'antafest',
+    [
+      'IMG20261125071223.jpg',
+      'IMG20261125071225.jpg',
+      'IMG20261125071302.jpg',
+      'IMG20261125071320.jpg',
+      'IMG20261125071348_01.jpg',
+      'IMG20261125071419.jpg',
+      'IMG20261125071604.jpg'
+    ]
+  ],
+
+  // 5. Peringatan Hari Guru
+  5: ['hariguru', 2],
+
+  // 6. Foto Akhir Semester
+  6: ['akhirsemester', 7]
+
+};
+
+
+/* Menghubungkan setiap kegiatan dengan folder */
+
+JOURNAL_ITEMS.forEach(item => {
+
+  const album = albumST3[item.id];
+
+  if (!album) return;
+
+  const [folder, isi] = album;
+
+  const daftarFoto = Array.isArray(isi)
+
+    ? isi
+
+    : Array.from(
+        { length: isi },
+        (_, i) => `${i + 1}.jpg`
+      );
+
+  item.galeri = daftarFoto.map(
+    foto => `images/galeri/${folder}/${foto}`
+  );
+
+});
+
     [
       { id: 1, cat: 'Akademik', date: 'Agu 2026', title: 'Pertemuan Perdana & Pembentukan Tim', desc: 'Sesi perkenalan bersama dan penyusunan kesepakatan belajar selama satu semester.', img: 'images/gambar-1.jpg', placeholder: false },
       { id: 2, cat: 'Proker', date: 'Sep 2026', title: 'Perancangan Website & Branding', desc: 'Menentukan konsep desain, tata letak, dan fitur penting untuk portal informasi kelas.', img: 'images/gambar-2.jpg', placeholder: false },
@@ -571,7 +634,15 @@ const KODE = {
         }
         return `
           <button type="button" data-jid="${item.id}" class="journal-card text-left rounded-3xl overflow-hidden bg-white border border-forest/10 hover:border-gold hover:shadow-md transition-all group">
-            <div class="aspect-[16/10] overflow-hidden bg-creamSoft">
+            <div class="relative aspect-[16/10] overflow-hidden bg-creamSoft">
+
+          <div class="album-photo-count">
+
+          <i data-lucide="images" class="w-4 h-4"></i>
+
+            <span>${item.galeri?.length || 1} Foto</span>
+
+           </div>
               <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             </div>
             <div class="p-5">
@@ -601,62 +672,384 @@ grid.querySelectorAll('.journal-card').forEach(btn => {
       });
     }
 
-    let activeMediaList = [];
-    let activeMediaIdx = 0;
-    let activeMediaTitle = '';
+    /* ==================================================
+   ST-3 INTERACTIVE PHOTO GALLERY
+   AURORA GRADIENT × LIQUID GLASS
+   ================================================== */
 
-    function renderJournalMedia() {
-      const imgEl = document.getElementById('jmImage');
-      const vidEl = document.getElementById('jmVideo');
-      const prevBtn = document.getElementById('jmPrev');
-      const nextBtn = document.getElementById('jmNext');
-      const counter = document.getElementById('jmCounter');
-      const src = activeMediaList[activeMediaIdx] || '';
-      const isVideo = /\.(mp4|webm|mov)$/i.test(src);
+let activeMediaList = [];
+let activeMediaIdx = 0;
+let activeMediaTitle = '';
 
-      vidEl.pause();
-      if (isVideo) {
-        imgEl.classList.add('hidden');
-        vidEl.classList.remove('hidden');
-        vidEl.src = src;
-        vidEl.load();
-      } else {
-        vidEl.classList.add('hidden');
-        vidEl.removeAttribute('src');
-        imgEl.classList.remove('hidden');
-        imgEl.src = src;
-        imgEl.alt = activeMediaTitle;
-      }
+let galleryRequest = 0;
+let galleryAnimation = null;
 
-      const multi = activeMediaList.length > 1;
-      prevBtn.classList.toggle('hidden', !multi);
-      nextBtn.classList.toggle('hidden', !multi);
-      counter.classList.toggle('hidden', !multi);
-      if (multi) {
-        counter.textContent = `${String(activeMediaIdx + 1).padStart(2, '0')} / ${String(activeMediaList.length).padStart(2, '0')}`;
+const jmImage = document.getElementById('jmImage');
+const jmVideo = document.getElementById('jmVideo');
+const jmPrev = document.getElementById('jmPrev');
+const jmNext = document.getElementById('jmNext');
+const jmCounter = document.getElementById('jmCounter');
+
+const jmClose = document.getElementById(
+  'closeJournalModal'
+);
+
+const jmStage = jmImage.parentElement;
+
+const reduceGalleryMotion = window.matchMedia(
+  '(prefers-reduced-motion: reduce)'
+);
+
+
+/* ==================================================
+   INDIKATOR LOADING
+   ================================================== */
+
+const galleryLoading = document.createElement('div');
+
+galleryLoading.className = 'gallery-loading';
+
+galleryLoading.innerHTML = `
+  <div class="gallery-spinner"></div>
+  <span>Memuat foto...</span>
+`;
+
+galleryLoading.hidden = true;
+
+jmStage.appendChild(galleryLoading);
+
+
+/* ==================================================
+   MENAMPILKAN FOTO
+   ================================================== */
+
+function renderJournalMedia(direction = 0) {
+
+  if (!activeMediaList.length) return;
+
+  const requestId = ++galleryRequest;
+
+  const src = activeMediaList[activeMediaIdx];
+
+  const total = activeMediaList.length;
+
+  const isVideo = /\.(mp4|webm|mov)$/i.test(src);
+
+  if (galleryAnimation) {
+    galleryAnimation.cancel();
+  }
+
+  jmVideo.pause();
+
+  jmPrev.classList.toggle('hidden', total <= 1);
+  jmNext.classList.toggle('hidden', total <= 1);
+  jmCounter.classList.toggle('hidden', total <= 1);
+
+  jmCounter.textContent =
+    `${String(activeMediaIdx + 1).padStart(2, '0')} / ` +
+    `${String(total).padStart(2, '0')}`;
+
+  galleryLoading.hidden = true;
+
+  jmStage.querySelector('.gallery-error')?.remove();
+
+  // Mendukung video jika ditambahkan nanti
+
+  if (isVideo) {
+
+    jmImage.classList.add('hidden');
+
+    jmVideo.classList.remove('hidden');
+
+    jmVideo.src = src;
+
+    jmVideo.load();
+
+    return;
+  }
+
+  jmVideo.classList.add('hidden');
+
+  jmVideo.removeAttribute('src');
+
+  // Sembunyikan foto lama saat membuka album berbeda
+
+  if (direction === 0) {
+    jmImage.classList.add('hidden');
+  }
+
+  galleryLoading.hidden = false;
+
+  const fotoBaru = new Image();
+
+  fotoBaru.onload = () => {
+
+    // Mencegah foto tertukar ketika tombol diklik cepat
+
+    if (requestId !== galleryRequest) return;
+
+    galleryLoading.hidden = true;
+
+    jmImage.classList.remove('hidden');
+
+    jmImage.src = src;
+
+    jmImage.alt =
+      `${activeMediaTitle} - Foto ${activeMediaIdx + 1}`;
+
+    // Animasi perpindahan foto
+
+    if (!reduceGalleryMotion.matches) {
+
+      const posisiAwal =
+        direction === 0 ? 0 : direction * 65;
+
+      galleryAnimation = jmImage.animate(
+
+        [
+          {
+            opacity: 0,
+            transform:
+              `translateX(${posisiAwal}px) scale(0.96)`,
+            filter: 'blur(5px)'
+          },
+
+          {
+            opacity: 0.85,
+            filter: 'blur(1px)',
+            offset: 0.55
+          },
+
+          {
+            opacity: 1,
+            transform: 'translateX(0) scale(1)',
+            filter: 'blur(0px)'
+          }
+        ],
+
+        {
+          duration: 480,
+
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+        }
+
+      );
+    }
+
+    // Memuat foto berikutnya lebih awal
+
+    if (total > 1) {
+
+      const nextIndex = (activeMediaIdx + 1) % total;
+
+      const nextSrc = activeMediaList[nextIndex];
+
+      if (!/\.(mp4|webm|mov)$/i.test(nextSrc)) {
+
+        const preload = new Image();
+
+        preload.src = nextSrc;
       }
     }
 
-    function closeJM() {
-      document.getElementById('jmVideo').pause();
-      journalModal.classList.remove('open');
-    }
-
-    document.getElementById('jmPrev').addEventListener('click', () => {
-      activeMediaIdx = (activeMediaIdx - 1 + activeMediaList.length) % activeMediaList.length;
-      renderJournalMedia();
-    });
-    document.getElementById('jmNext').addEventListener('click', () => {
-      activeMediaIdx = (activeMediaIdx + 1) % activeMediaList.length;
-      renderJournalMedia();
-    });
-    document.getElementById('closeJournalModal').addEventListener('click', closeJM);
-    journalModal.addEventListener('click', (e) => { if (e.target === journalModal) closeJM(); });
-  
-  
-    
+  };
 
 
+  /* Jika foto tidak ditemukan */
+
+  fotoBaru.onerror = () => {
+
+    if (requestId !== galleryRequest) return;
+
+    galleryLoading.hidden = true;
+
+    jmImage.classList.add('hidden');
+
+    const error = document.createElement('div');
+
+    error.className = 'gallery-error';
+
+    error.textContent = 'Foto tidak dapat dimuat.';
+
+    jmStage.appendChild(error);
+
+    console.error('Foto tidak ditemukan:', src);
+  };
+
+  fotoBaru.src = src;
+}
+
+
+/* ==================================================
+   FOTO BERIKUTNYA
+   ================================================== */
+
+function nextGalleryPhoto() {
+
+  if (activeMediaList.length <= 1) return;
+
+  activeMediaIdx =
+    (activeMediaIdx + 1) % activeMediaList.length;
+
+  renderJournalMedia(1);
+}
+
+
+/* ==================================================
+   FOTO SEBELUMNYA
+   ================================================== */
+
+function prevGalleryPhoto() {
+
+  if (activeMediaList.length <= 1) return;
+
+  activeMediaIdx =
+
+    (activeMediaIdx - 1 + activeMediaList.length)
+
+    % activeMediaList.length;
+
+  renderJournalMedia(-1);
+}
+
+
+/* ==================================================
+   MENUTUP GALERI
+   ================================================== */
+
+function closeJM() {
+
+  galleryRequest++;
+
+  if (galleryAnimation) {
+    galleryAnimation.cancel();
+  }
+
+  jmVideo.pause();
+
+  galleryLoading.hidden = true;
+
+  journalModal.classList.remove('open');
+}
+
+
+/* ==================================================
+   TOMBOL NAVIGASI
+   ================================================== */
+
+jmPrev.addEventListener('click', prevGalleryPhoto);
+
+jmNext.addEventListener('click', nextGalleryPhoto);
+
+jmClose.addEventListener('click', closeJM);
+
+
+/* Klik di luar popup untuk menutup */
+
+journalModal.addEventListener('click', (e) => {
+
+  if (e.target === journalModal) {
+    closeJM();
+  }
+
+});
+
+
+/* ==================================================
+   NAVIGASI KEYBOARD LAPTOP
+   ================================================== */
+
+document.addEventListener('keydown', (e) => {
+
+  if (!journalModal.classList.contains('open')) return;
+
+  if (e.key === 'Escape') {
+
+    closeJM();
+
+    return;
+  }
+
+  if (e.target === jmVideo) return;
+
+  if (e.key === 'ArrowRight') {
+
+    e.preventDefault();
+
+    nextGalleryPhoto();
+  }
+
+  if (e.key === 'ArrowLeft') {
+
+    e.preventDefault();
+
+    prevGalleryPhoto();
+  }
+
+});
+
+
+/* ==================================================
+   SWIPE FOTO PADA HP
+   ================================================== */
+
+let galleryTouchStart = null;
+
+jmStage.addEventListener('touchstart', (e) => {
+
+  galleryTouchStart = null;
+
+  if (e.touches.length !== 1) return;
+
+  if (e.target.closest('button, video')) return;
+
+  galleryTouchStart = {
+
+    x: e.touches[0].clientX,
+
+    y: e.touches[0].clientY
+
+  };
+
+}, { passive: true });
+
+
+jmStage.addEventListener('touchend', (e) => {
+
+  if (!galleryTouchStart) return;
+
+  const touch = e.changedTouches[0];
+
+  const jarakX = touch.clientX - galleryTouchStart.x;
+
+  const jarakY = touch.clientY - galleryTouchStart.y;
+
+  galleryTouchStart = null;
+
+  // Hanya mendeteksi geseran horizontal
+
+  if (Math.abs(jarakX) < 45) return;
+
+  if (Math.abs(jarakX) < Math.abs(jarakY) * 1.3) return;
+
+  if (jarakX < 0) {
+
+    nextGalleryPhoto();
+
+  } else {
+
+    prevGalleryPhoto();
+
+  }
+
+}, { passive: true });
+
+
+jmStage.addEventListener('touchcancel', () => {
+
+  galleryTouchStart = null;
+
+}, { passive: true });
 
     // ---------------------------------------------------------
     // COPY EMAIL BUTTON
