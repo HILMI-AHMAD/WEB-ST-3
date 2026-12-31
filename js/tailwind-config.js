@@ -1,21 +1,42 @@
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#F8F8FF',
+        creamSoft: '#EEEDFF',
 
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FAF9F5',
-            creamSoft: '#F2F0E8',
-            forest: '#0A2416',
-            emeraldDeep: '#0D4F2E',
-            gold: '#C78306',
-            goldBright: '#DF960A',
-            goldDeep: '#B57505',
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          }
+        forest: '#1D1B35',
+        emeraldDeep: '#6046CA',
+
+        gold: '#7965E8',
+        goldBright: '#65DCCB',
+        goldDeep: '#6043BD',
+
+        aurora: {
+          purple: '#A78BFA',
+          blue: '#60A5FA',
+          mint: '#6EE7D0',
+          pink: '#F9A8D4',
+          lavender: '#DDD6FE',
+          white: '#FFFFFF',
+          dark: '#1D1B35'
         }
+      },
+
+      fontFamily: {
+        sans: [
+          '"Poppins"',
+          'system-ui',
+          'sans-serif'
+        ],
+
+        mono: [
+          '"Geist Mono"',
+          'ui-monospace',
+          'SFMono-Regular',
+          'monospace'
+        ]
       }
-    };
-  
+    }
+  }
+};

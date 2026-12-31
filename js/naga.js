@@ -1,6 +1,16 @@
-// Naga air kecil yang mengikuti mouse / jari
+// Naga air khusus perangkat dengan mouse
+
 (() => {
-  const UKURAN = 0.5;   // besar naga, coba 0.8 atau 1.3
+
+  if (
+    window.matchMedia("(pointer: coarse)").matches ||
+    window.matchMedia("(max-width: 767px)").matches ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  const UKURAN = 0.5;
   const N = 34;       // panjang badan
   const c = document.createElement('canvas');
   c.setAttribute('aria-hidden', 'true');
