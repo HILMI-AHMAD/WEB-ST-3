@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ST-3 — Website Kelas</title>
-  <meta name="description" content="Template website profil kelas modern bergaya editorial hangat (HTML, CSS, JavaScript)." />
+  <title>ST-3 | Sains dan Teknologi 3 — UIN Malang</title>
+  <meta name="description"
+      content="Website resmi kelas Sains dan Teknologi 3 UIN Maulana Malik Ibrahim Malang. Ruang untuk mengenal anggota, menyimpan dokumentasi, dan mengenang perjalanan bersama." />
 
   <!-- Google Fonts: Plus Jakarta Sans & Geist Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -84,7 +85,7 @@
           Intro
         </button>
         <a href="#anggota" class="inline-flex items-center gap-1.5 rounded-full bg-forest text-cream text-[12.5px] sm:text-[13px] font-semibold px-4 py-2 hover:bg-emeraldDeep transition-colors shadow-sm">
-          <span>36 anggota</span>
+          <span><span data-total-anggota>38</span> anggota</span>
         </a>
         <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-forest/15 bg-white text-forest">
           <i data-lucide="menu" class="w-4 h-4"></i>
@@ -145,7 +146,7 @@
           </h1>
           <div class="mt-5 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <p class="max-w-xl text-base sm:text-lg text-forest/75 leading-relaxed">
-              Sebuah Ruang kelas bersama untuk mempelajari bahasa arab mulai dari BAHASA ARAB UMUM, STRUKTUR DAN KOSA KATA BAHASA ARAB dengan memadukan ilmu yang berkembang di zaman sekarang
+              Enam program studi, satu ruang belajar, dan ribuan cerita. Kami adalah keluarga Sains dan Teknologi 3, dipertemukan melalui bahasa Arab, tumbuh bersama dalam perbedaan, dan mengukir kenangan di UIN Maulana Malik Ibrahim Malang.
             </p>
             <div class="flex flex-wrap items-center gap-3 shrink-0">
               <button id="toggle3DBtn" type="button" class="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-white px-5 py-2.5 text-sm font-semibold text-forest hover:border-gold hover:text-emeraldDeep transition-all shadow-sm">
@@ -167,7 +168,7 @@
             <div class="hero-layer layer-base relative overflow-hidden rounded-3xl border border-forest/15 bg-white shadow-xl aspect-[16/9] sm:aspect-[21/10]">
               <img
                 src="IMG_9947.jpg"
-                alt="Ilustrasi arsitektur editorial hijau hutan dan emas"
+                alt="Foto bersama keluarga Sains dan Teknologi 3 UIN Malang"
                 class="w-full h-full object-cover"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-forest/10 to-transparent"></div>
@@ -196,8 +197,11 @@
         <!-- Mini Stats Row -->
         <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 border-t border-forest/10 pt-8">
           <div class="px-2">
-            <p class="font-mono text-2xl sm:text-3xl font-semibold text-forest">36</p>
-            <p class="text-xs sm:text-sm text-forest/65 mt-0.5">Anggota dan wali kelas</p>
+            <p data-total-anggota
+               class="font-mono text-2xl sm:text-3xl font-semibold text-forest">
+              38
+            </p>
+            <p class="text-xs sm:text-sm text-forest/65 mt-0.5">Mahasiswa</p>
           </div>
           <div class="px-2">
             <p class="font-mono text-2xl sm:text-3xl font-semibold text-forest">05</p>
@@ -345,8 +349,8 @@
               <i data-lucide="graduation-cap" class="w-6 h-6"></i>
             </div>
             <div>
-              <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-emeraldDeep mb-1">Rumah Akademik</p>
-              <h4 class="text-lg font-bold text-forest">Teknik Informatika — Fakultas Saintek</h4>
+              <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-emeraldDeep mb-1">Naungan Akademik</p>
+              <h4 class="text-lg font-bold text-forest">Fakultas Sains dan Teknologi</h4>
               <p class="text-sm text-forest/70 mt-1.5 leading-relaxed">Universitas Islam Negeri Maulana Malik Ibrahim Malang · Jl. Gajayana No. 50, Dinoyo, Kota Malang.</p>
             </div>
           </div>
@@ -358,7 +362,7 @@
           class="w-20 h-20 rounded-2xl object-cover object-top shrink-0"
           >
           <div>
-          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-goldDeep mb-1">Dosen Wali / Pembimbing</p>
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-goldDeep mb-1">Dosen Pengampu PKPBA</p>
           <h4 class="text-lg font-bold text-forest">Rifqi Abroqiyah, <M class="Pd">M.Pd</M></h4>
            <p class="text-sm font-mono text-forest/60 mt-1">NIP. 198602202024212023</p>
             </div>
@@ -376,7 +380,10 @@
           <div>
             <p class="font-mono text-xs uppercase tracking-[0.2em] text-emeraldDeep mb-3">02 · Struktur & Pengurus</p>
             <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-forest">
-              Enam Prodi, <span class="text-emeraldDeep">38 Anggota.</span>
+              Enam Prodi,
+              <span class="text-emeraldDeep">
+                  <span data-total-anggota>38</span> Anggota.
+              </span>
             </h2>
           </div>
           <p class="text-forest/75 leading-relaxed">
@@ -404,7 +411,7 @@
                   <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-white/15 border border-white/30 backdrop-blur-sm flex items-center justify-center mb-4 shadow-inner">
                     <span id="prevInitial" class="font-mono text-3xl sm:text-4xl font-semibold tracking-tight">BPH</span>
                   </div>
-                  <p class="font-mono text-[10px] uppercase tracking-[0.2em] opacity-80">Slot Foto & Profil</p>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.2em] opacity-80">ST-3 • CLASS MEMBER</p>
                 </div>
 
                 <div class="relative z-10 bg-black/25 backdrop-blur-sm rounded-xl p-3.5 border border-white/15">
@@ -618,7 +625,7 @@
             </svg>
           </div>
           <div>
-            <p class="font-bold text-sm">Informatika A</p>
+            <p class="font-bold text-sm">Sains dan Teknologi 3</p>
             <p class="font-mono text-[11px] text-cream/60">× UIN Malang '26</p>
           </div>
         </div>
@@ -649,7 +656,7 @@
 
       <!-- Monospace Bottom Credits -->
       <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] text-cream/50">
-        <p>Template Web Profil Kelas · Dibangun dengan HTML, Tailwind CSS & JavaScript</p>
+        <p>© 2026 ST-3 · Dibangun dengan cerita dan kebersamaan.</p>
         <p>UIN Maulana Malik Ibrahim Malang · Angkatan 2026</p>
       </div>
     </div>
