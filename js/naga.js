@@ -11,14 +11,14 @@
   }
 
   const UKURAN = 0.5;
-  const N = 34;       // panjang badan
+  const N = 30;       // panjang badan
   const c = document.createElement('canvas');
   c.setAttribute('aria-hidden', 'true');
   c.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999';
   document.body.append(c);
   const g = c.getContext('2d');
   function atur() {
-    const r = Math.min(window.devicePixelRatio || 1, 1.5);
+    const r = Math.min(window.devicePixelRatio || 1, 1.25);
     c.width = innerWidth * r; c.height = innerHeight * r;
     g.setTransform(r, 0, 0, r, 0, 0);
   }
@@ -49,7 +49,22 @@
     g.stroke();
   };
 
+  // Membatasi animasi mendekati 60 FPS
+    const FPS = 60;
+    const frameInterval = 1000 / FPS;
+    let lastFrame = 0;
+
   function gambar(t) {
+  const elapsed = t - lastFrame;
+
+  if (elapsed < frameInterval - 0.5) {
+    requestAnimationFrame(gambar);
+    return;
+  }
+
+  lastFrame = elapsed > frameInterval * 2
+    ? t
+    : lastFrame + frameInterval;
     g.clearRect(0, 0, innerWidth, innerHeight);
     g.lineCap = g.lineJoin = 'round';
     const kepala = badan[0];
@@ -72,7 +87,7 @@
 
     // air dari ekor
     const ujung = bentuk[N - 1];
-    for (let i = 0; i < 2; i++) air.push({
+    for (let i = 0; i < 1; i++) air.push({
       x: ujung.x, y: ujung.y, vx: (Math.random() - 0.5) * 1.6,
       vy: (Math.random() - 0.3) * 1.4, r: 2 + Math.random() * 3.5, umur: 1 });
     for (let i = air.length - 1; i >= 0; i--) {
@@ -90,7 +105,8 @@
       garis(pita, 3 * UKURAN, 'rgba(90,180,255,.35)');
     });
 
-    g.shadowColor = '#2f8bff'; g.shadowBlur = 14;
+    g.shadowColor = '#2f8bff';
+    g.shadowBlur = 7;
     // badan, dari ekor ke kepala
     for (let i = N - 1; i > 0; i--) {
       const p = bentuk[i], r = (11 * (1 - i / N) + 1.5) * UKURAN;
@@ -113,7 +129,7 @@
     g.beginPath(); g.ellipse(17, 0, 9, 7, 0, 0, 7); g.fill();
     [-1, 1].forEach(k => { bulat(6, k * 6, 3.8, '#fff'); bulat(7.5, k * 6, 2, '#06153a'); });
     g.restore();
-    running = t - lastMove < 1500;
+    running = t - lastMove < 1000;
     if (running) requestAnimationFrame(gambar);
   }
   running = true;

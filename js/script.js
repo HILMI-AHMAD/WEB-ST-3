@@ -196,29 +196,6 @@ function showToast(msg) {
 }
 
 // ---------------------------------------------------------
-// PRELOADER
-// ---------------------------------------------------------
-const preloader = document.getElementById('preloader');
-const preloaderBar = document.getElementById('preloaderBar');
-let introTimer;
-function hidePreloader() {
-  clearTimeout(introTimer);
-  introTimer = setTimeout(() => preloader.classList.add('hidden-splash'), 1200);
-}
-function replayPreloader() {
-  preloader.classList.remove('hidden-splash');
-  preloaderBar.classList.remove('animate-loadbar');
-  void preloaderBar.offsetWidth;
-  preloaderBar.classList.add('animate-loadbar');
-  hidePreloader();
-}
-document.getElementById('replayIntroBtn').addEventListener('click', replayPreloader);
-document.getElementById('replayIntroMobile').addEventListener('click', () => {
-  document.getElementById('mobileMenu').classList.add('hidden');
-  replayPreloader();
-});
-
-// ---------------------------------------------------------
 // MOBILE MENU
 // ---------------------------------------------------------
 const mobileMenu = document.getElementById('mobileMenu');
@@ -227,16 +204,6 @@ document.getElementById('mobileMenuBtn').addEventListener('click', () => {
 });
 document.querySelectorAll('.mobile-nav-link').forEach((link) => {
   link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-});
-
-// ---------------------------------------------------------
-// HERO 3D EXPLODE
-// ---------------------------------------------------------
-const heroStage = document.getElementById('heroStage');
-const toggle3DLabel = document.getElementById('toggle3DLabel');
-document.getElementById('toggle3DBtn').addEventListener('click', () => {
-  const exploded = heroStage.classList.toggle('exploded');
-  toggle3DLabel.textContent = exploded ? 'Satukan Kembali' : 'Urai Kedalaman 3D';
 });
 
 // ---------------------------------------------------------
@@ -249,44 +216,139 @@ const wordSpans = Array.from(revealEl.querySelectorAll('.reveal-word'));
 
 let previousCount = -1;
 let previousSection;
+// ==========================================
+// OPTIMASI SCROLL WEBSITE ST-3
+// ==========================================
+
+const scrollProgress = document.getElementById('scrollProgress');
+const navbar = document.getElementById('navbar');
+
+const navLinks = document.querySelectorAll('.nav-link');
+const navDots = document.querySelectorAll('.dot-nav-btn');
+
+const scrollSections = [
+  'hero',
+  'filosofi',
+  'anggota',
+  'program',
+  'jurnal',
+  'lokasi'
+].map(id => document.getElementById(id)).filter(Boolean);
+
+let scrollPending = false;
+
 function updateScrollEffects() {
   const scrollTop = window.scrollY;
-  const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  const pct = Math.min(100, (scrollTop / docH) * 100);
-  document.getElementById('scrollProgress').style.width = pct + '%';
-
-  const nav = document.getElementById('navbar');
-  nav.classList.toggle('scrolled', scrollTop > 24);
-
-  // Word reveal calculation
-  const rect = revealEl.getBoundingClientRect();
   const winH = window.innerHeight;
-  const progress = Math.max(0, Math.min(1, (winH * 0.85 - rect.top) / (winH * 0.55 + rect.height * 0.35)));
-  const litCount = Math.round(progress * wordSpans.length);
+
+  const docHeight = Math.max(
+    1,
+    document.documentElement.scrollHeight - winH
+  );
+
+  // Menghitung progres halaman
+  const progress = Math.max(
+    0,
+    Math.min(1, scrollTop / docHeight)
+  );
+
+  // Membaca posisi teks filosofi
+  const rect = revealEl.getBoundingClientRect();
+
+  const revealProgress = Math.max(
+    0,
+    Math.min(
+      1,
+      (winH * 0.85 - rect.top) /
+      (winH * 0.55 + rect.height * 0.35)
+    )
+  );
+
+  const litCount = Math.round(
+    revealProgress * wordSpans.length
+  );
+
+  // Mendeteksi bagian yang sedang aktif
+  let activeId = 'hero';
+
+  for (const section of scrollSections) {
+    if (section.getBoundingClientRect().top <= winH * 0.38) {
+      activeId = section.id;
+    }
+  }
+
+  // Memperbarui garis progres
+  scrollProgress.style.transform = `scaleX(${progress})`;
+
+  // Memperbarui navbar
+  navbar.classList.toggle('scrolled', scrollTop > 24);
+
+  // Memperbarui teks yang berubah saja
   if (litCount !== previousCount) {
-    wordSpans.forEach((span, i) => span.classList.toggle('lit', i < litCount));
+    const start = Math.max(
+      0,
+      Math.min(previousCount, litCount)
+    );
+
+    const end = Math.max(previousCount, litCount);
+
+    for (let i = start; i < end; i++) {
+      wordSpans[i].classList.toggle('lit', i < litCount);
+    }
+
     previousCount = litCount;
   }
 
-  // Active section detection for nav & vertical dots
-  const sectionIds = ['hero', 'filosofi', 'anggota', 'program', 'jurnal', 'lokasi'];
-  let activeId = 'hero';
-  for (const id of sectionIds) {
-    const sec = document.getElementById(id);
-    if (sec && sec.getBoundingClientRect().top <= winH * 0.38) {
-      activeId = id;
-    }
+  // Memperbarui navigasi ketika berpindah bagian
+  if (activeId !== previousSection) {
+    previousSection = activeId;
+
+    navLinks.forEach(link => {
+      link.classList.toggle(
+        'active',
+        link.dataset.section === activeId
+      );
+    });
+
+    navDots.forEach(dot => {
+      dot.classList.toggle(
+        'active',
+        dot.dataset.dot === activeId
+      );
+    });
   }
-  if (previousSection === activeId) return;
-  previousSection = activeId;
-  document
-    .querySelectorAll('.nav-link')
-    .forEach((a) => a.classList.toggle('active', a.dataset.section === activeId));
-  document
-    .querySelectorAll('.dot-nav-btn')
-    .forEach((d) => d.classList.toggle('active', d.dataset.dot === activeId));
 }
-window.addEventListener('scroll', updateScrollEffects, { passive: true });
+
+// Menjadwalkan pembaruan tampilan
+function scheduleScrollUpdate() {
+  if (scrollPending) return;
+
+  scrollPending = true;
+
+  requestAnimationFrame(() => {
+    scrollPending = false;
+    updateScrollEffects();
+  });
+}
+
+// Event scroll
+window.addEventListener(
+  'scroll',
+  scheduleScrollUpdate,
+  { passive: true }
+);
+
+// Ketika ukuran layar berubah
+window.addEventListener(
+  'resize',
+  scheduleScrollUpdate
+);
+
+// Ketika seluruh aset selesai dimuat
+window.addEventListener(
+  'load',
+  scheduleScrollUpdate
+);
 
 // ---------------------------------------------------------
 // PRODI & ANGGOTA (Trading Card + Filter + Glossy + Modal)
@@ -372,25 +434,82 @@ function renderMemberGrid() {
         `;
     })
     .join('');
-  grid.querySelectorAll('.member-tile').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeMemberIdx = Number(btn.dataset.idx);
-      renderMemberGrid();
-      updatePreviewCard();
-    });
-  });
 }
 
-document.getElementById('prevMemberBtn').addEventListener('click', () => {
-  activeMemberIdx = (activeMemberIdx - 1 + filteredMembers.length) % filteredMembers.length;
-  renderMemberGrid();
+// ==========================================
+// OPTIMASI PERGANTIAN KARTU ANGGOTA
+// ==========================================
+
+const memberGrid = document.getElementById('memberGrid');
+
+// Mengubah tampilan kartu aktif
+function setMemberState(card, selected) {
+  if (!card) return;
+
+  card.classList.toggle('border-gold', selected);
+  card.classList.toggle('ring-2', selected);
+  card.classList.toggle('ring-gold/40', selected);
+  card.classList.toggle('shadow-md', selected);
+  card.classList.toggle('-translate-y-0.5', selected);
+
+  card.classList.toggle('border-forest/10', !selected);
+  card.classList.toggle('hover:border-forest/30', !selected);
+}
+
+// Memperbarui anggota yang dipilih
+function selectMember(index) {
+  if (!filteredMembers.length) return;
+  if (index === activeMemberIdx) return;
+
+  if (
+    !Number.isInteger(index) ||
+    index < 0 ||
+    index >= filteredMembers.length
+  ) return;
+
+  const previousCard = memberGrid.children[activeMemberIdx];
+  const nextCard = memberGrid.children[index];
+
+  setMemberState(previousCard, false);
+  setMemberState(nextCard, true);
+
+  activeMemberIdx = index;
+
   updatePreviewCard();
+}
+
+// Satu event untuk seluruh kartu anggota
+memberGrid.addEventListener('click', (event) => {
+  const card = event.target.closest('.member-tile');
+
+  if (!card) return;
+
+  selectMember(Number(card.dataset.idx));
 });
-document.getElementById('nextMemberBtn').addEventListener('click', () => {
-  activeMemberIdx = (activeMemberIdx + 1) % filteredMembers.length;
-  renderMemberGrid();
-  updatePreviewCard();
-});
+
+// Tombol sebelumnya
+document.getElementById('prevMemberBtn')
+  .addEventListener('click', () => {
+    const total = filteredMembers.length;
+
+    if (!total) return;
+
+    selectMember(
+      (activeMemberIdx - 1 + total) % total
+    );
+  });
+
+// Tombol berikutnya
+document.getElementById('nextMemberBtn')
+  .addEventListener('click', () => {
+    const total = filteredMembers.length;
+
+    if (!total) return;
+
+    selectMember(
+      (activeMemberIdx + 1) % total
+    );
+  });
 document.getElementById('glossyToggleBtn').addEventListener('click', (e) => {
   isGlossy = !isGlossy;
   e.currentTarget.classList.toggle('bg-gold', isGlossy);
@@ -518,7 +637,7 @@ function renderJournalSection() {
         class="journal-card st-folder">
 
     ${(item.galeri?.length ? item.galeri : [item.img])
-      .slice(0, 4)
+      .slice(0, 2)
       .map(
         (src, i, arr) => `
             <img
@@ -1007,5 +1126,4 @@ window.addEventListener('DOMContentLoaded', () => {
   }, { rootMargin: '400px' });
   mapObserver.observe(document.getElementById('map'));
   if (window.lucide) lucide.createIcons();
-  hidePreloader();
 });

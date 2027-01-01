@@ -7,14 +7,20 @@
   <meta name="description"
       content="Website resmi kelas Sains dan Teknologi 3 UIN Maulana Malik Ibrahim Malang. Ruang untuk mengenal anggota, menyimpan dokumentasi, dan mengenang perjalanan bersama." />
 
-  <!-- Google Fonts: Poppins & Geist Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Google Fonts Optimized -->
+    <link rel="preconnect"
+      href="https://fonts.googleapis.com">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="js/tailwind-config.js"></script>
+    <link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+    <link
+     rel="stylesheet"
+     href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&family=Poppins:wght@400;500;600;700;800&display=swap">
+
+  <!-- Tailwind CSS Lokal -->
+  <link rel="stylesheet" href="css/tailwind.min.css" />
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -26,30 +32,6 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="antialiased selection:bg-emeraldDeep selection:text-cream">
-
-  <!-- =========================================================
-       PRELOADER / INTRO SPLASH (dapat diputar ulang via tombol Intro)
-       ========================================================= -->
-  <div id="preloader" class="fixed inset-0 z-[100] bg-cream flex flex-col items-center justify-center px-6">
-    <div class="flex flex-col items-center text-center max-w-sm">
-      <div class="w-20 h-20 rounded-full border border-forest/15 bg-white shadow-sm flex items-center justify-center mb-6">
-        <!-- Mini SVG Emblem -->
-        <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" aria-hidden="true">
-          <path d="M12 40A20 20 0 1 1 52 40" stroke="#0D4F2E" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M18 42L29 24L38 37L43 30L49 42H18Z" fill="#0A2416"/>
-          <circle cx="43" cy="20" r="4" fill="#C78306"/>
-          <path d="M22 48H42" stroke="#C78306" stroke-width="2.6" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <p class="font-mono text-[11px] tracking-[0.26em] uppercase text-emeraldDeep/80 mb-2">
-        UIN MALANG · 2026
-      </p>
-      <h2 class="text-2xl font-bold tracking-tight text-forest mb-5">Sains dan Teknologi 3.</h2>
-      <div class="w-44 h-[2px] bg-forest/10 rounded-full overflow-hidden">
-        <div id="preloaderBar" class="h-full bg-gold animate-loadbar"></div>
-      </div>
-    </div>
-  </div>
 
   <!-- =========================================================
        NAVBAR (fixed + gold scroll progress bar)
@@ -78,19 +60,9 @@
         <a href="#lokasi" data-section="lokasi" class="nav-link hover:text-forest transition-colors">Lokasi</a>
       </nav>
 
-      <!-- Kanan: Actions -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <button id="replayIntroBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 text-[12.5px] font-mono text-forest/70 hover:text-forest px-2.5 py-1.5 rounded-full hover:bg-forest/5 transition-colors">
-          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-          Intro
-        </button>
-        <a href="#anggota" class="inline-flex items-center gap-1.5 rounded-full bg-forest text-cream text-[12.5px] sm:text-[13px] font-semibold px-4 py-2 hover:bg-emeraldDeep transition-colors shadow-sm">
-          <span><span data-total-anggota>38</span> anggota</span>
-        </a>
         <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-forest/15 bg-white text-forest">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
-      </div>
     </div>
 
     <!-- Mobile Menu Dropdown -->
@@ -102,13 +74,16 @@
         <a href="#program" class="mobile-nav-link py-1">Uang Kas</a>
         <a href="#jurnal" class="mobile-nav-link py-1">Jurnal</a>
         <a href="#lokasi" class="mobile-nav-link py-1">Lokasi</a>
-        <button id="replayIntroMobile" type="button" class="text-left font-mono text-xs text-emeraldDeep pt-2 border-t border-forest/10">↻ Putar ulang Intro</button>
       </div>
     </div>
 
     <!-- Gold Scroll Progress Bar -->
     <div class="h-[2.5px] w-full bg-transparent">
-      <div id="scrollProgress" class="h-full bg-gradient-to-r from-goldDeep via-gold to-goldBright w-0 transition-[width] duration-75"></div>
+      <div
+        id="scrollProgress"
+        class="h-full w-full bg-gradient-to-r from-goldDeep via-gold to-goldBright"
+        style="transform: scaleX(0); transform-origin: left center;">
+      </div>
     </div>
   </header>
 
@@ -149,10 +124,6 @@
               Enam program studi, satu ruang belajar, dan ribuan cerita. Kami adalah keluarga Sains dan Teknologi 3, dipertemukan melalui bahasa Arab, tumbuh bersama dalam perbedaan, dan mengukir kenangan di UIN Maulana Malik Ibrahim Malang.
             </p>
             <div class="flex flex-wrap items-center gap-3 shrink-0">
-              <button id="toggle3DBtn" type="button" class="inline-flex items-center gap-2 rounded-full border border-forest/20 bg-white px-5 py-2.5 text-sm font-semibold text-forest hover:border-gold hover:text-emeraldDeep transition-all shadow-sm">
-                <i data-lucide="layers" class="w-4 h-4 text-gold"></i>
-                <span id="toggle3DLabel">Urai Kedalaman 3D</span>
-              </button>
               <a href="#filosofi" class="inline-flex items-center gap-2 rounded-full bg-forest text-cream px-5 py-2.5 text-sm font-semibold hover:bg-emeraldDeep transition-colors shadow-sm">
                 Jelajahi Kelas
                 <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
@@ -161,21 +132,24 @@
           </div>
         </div>
 
-        <!-- 3D Layered Hero Artwork Card -->
-        <div id="heroStage" class="hero-stage relative max-w-6xl mx-auto">
-          <div class="hero-3d-wrap relative rounded-3xl">
+        <div id="heroStage" class="relative max-w-6xl mx-auto">
+          <div class="relative rounded-3xl">
             <!-- Base shadow layer -->
-            <div class="hero-layer layer-base relative overflow-hidden rounded-3xl border border-forest/15 bg-white shadow-xl aspect-[16/9] sm:aspect-[21/10]">
+            <div class="layer-base relative overflow-hidden rounded-3xl border border-forest/15 bg-white shadow-xl aspect-[16/9] sm:aspect-[21/10]">
               <img
                 src="IMG_9947.jpg"
-                alt="Foto bersama keluarga Sains dan Teknologi 3 UIN Malang"
-                class="w-full h-full object-cover"
-              />
+               alt="Foto bersama keluarga Sains dan Teknologi 3 UIN Malang"
+               width="2000"
+               height="1125"
+               fetchpriority="high"
+              decoding="async"
+              class="w-full h-full object-cover"
+/>
               <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-forest/10 to-transparent"></div>
             </div>
 
             <!-- Middle Floating Frame Layer -->
-            <div class="hero-layer layer-mid hidden sm:flex absolute left-6 bottom-6 right-6 items-end justify-between gap-4 pointer-events-none">
+            <div class="layer-mid hidden sm:flex absolute left-6 bottom-6 right-6 items-end justify-between gap-4 pointer-events-none">
               <div class="bg-cream/90 backdrop-blur-md border border-forest/10 rounded-2xl px-5 py-3.5 shadow-lg max-w-sm">
                 <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-goldDeep mb-1">Fakultas Sains & Teknologi</p>
                 <p class="text-sm font-semibold text-forest">UIN Maulana Malik Ibrahim Malang</p>
@@ -186,8 +160,7 @@
               </div>
             </div>
 
-            <!-- Top Floating Badge Layer (visible prominently on 3D explode) -->
-            <div class="hero-layer layer-top hidden sm:flex absolute -top-4 right-6 items-center gap-2 rounded-full bg-gold text-cream px-4 py-1.5 font-mono text-[11px] font-medium shadow-md">
+            <div class="layer-top hidden sm:flex absolute -top-4 right-6 items-center gap-2 rounded-full bg-gold text-cream px-4 py-1.5 font-mono text-[11px] font-medium shadow-md">
               <span class="w-1.5 h-1.5 rounded-full bg-cream"></span>
               LANGUAGE CENTER
             </div>
@@ -253,7 +226,7 @@
 
         <!-- Konteks Kampus & Dosen Wali -->
         <div class="grid md:grid-cols-2 gap-6">
-          <div class="rounded-3xl border border-forest/10 bg-creamSoft p-7 sm:p-8 flex items-start gap-5">
+          <div class="rounded-3xl border border-forest/10 bg-creamSoft p-7 sm:p-8 flex items-center gap-5">
             <div class="w-12 h-12 rounded-2xl bg-emeraldDeep text-cream flex items-center justify-center shrink-0">
               <i data-lucide="graduation-cap" class="w-6 h-6"></i>
             </div>
@@ -285,7 +258,7 @@
          ========================================================= -->
     <section id="anggota" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-10 bg-creamSoft/60 border-t border-forest/10">
       <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
           <div>
             <p class="font-mono text-xs uppercase tracking-[0.2em] text-emeraldDeep mb-3">02 · Struktur & Pengurus</p>
             <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-forest">
@@ -295,7 +268,7 @@
               </span>
             </h2>
           </div>
-          <p class="text-forest/75 leading-relaxed">
+          <p class="text-forest/75 leading-relaxed md:max-w-[60%]">
            Berasal dari enam program studi yang berbeda, kami dipertemukan dalam satu ruang belajar. Bersama, kami tumbuh, berbagi cerita, dan menciptakan kenangan sebagai keluarga ST-3.
           </p>
         </div>

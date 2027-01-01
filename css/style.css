@@ -18,62 +18,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Preloader */
-#preloader {
-  transition:
-    opacity 0.6s ease,
-    visibility 0.6s ease;
-}
-#preloader.hidden-splash {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-@keyframes loadBar {
-  0% {
-    transform: scaleX(0);
-  }
-  100% {
-    transform: scaleX(1);
-  }
-}
-.animate-loadbar {
-  transform-origin: left center;
-  animation: loadBar 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* Hero 3D Exploded Layers */
-.hero-stage {
-  perspective: 1400px;
-}
-.hero-3d-wrap {
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.hero-stage.exploded .hero-3d-wrap {
-  transform: rotateX(18deg) rotateY(-14deg) scale(0.92);
-}
-.hero-layer {
-  transition:
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.85s ease,
-    opacity 0.6s ease;
-  transform-style: preserve-3d;
-}
-.hero-stage.exploded .layer-base {
-  transform: translateZ(-50px) translateY(20px);
-  box-shadow: 0 30px 70px rgba(10, 36, 22, 0.16);
-}
-.hero-stage.exploded .layer-mid {
-  transform: translateZ(35px) translateY(-10px);
-  box-shadow: 0 25px 50px rgba(10, 36, 22, 0.18);
-}
-.hero-stage.exploded .layer-top {
-  transform: translateZ(95px) translateY(-24px);
-  box-shadow: 0 20px 45px rgba(10, 36, 22, 0.22);
-}
-
 /* Scroll reveal words */
 .reveal-word {
   opacity: 0.18;
@@ -277,7 +221,7 @@ body::after {
     /* Pink */ radial-gradient(ellipse 34% 36% at 12% 88%, rgba(255, 155, 206, 0.32), transparent 100%),
     /* Baby blue */ radial-gradient(ellipse 38% 35% at 70% 95%, rgba(140, 205, 255, 0.32), transparent 100%),
     #f8f9fd;
-  animation: auroraFlow 25s ease-in-out infinite alternate;
+  animation: none;
 }
 
 @keyframes auroraFlow {
@@ -310,8 +254,7 @@ main > section,
 /* ==================================================
    GARIS PROGRESS GRADIENT
    ================================================== */
-#scrollProgress,
-#preloaderBar {
+#scrollProgress {
   background: linear-gradient(90deg, #a78bfa, #60a5fa, #2dd4bf) !important;
   border-radius: 100px;
   box-shadow: 0 0 12px rgba(124, 108, 255, 0.25);
@@ -325,8 +268,8 @@ main .rounded-2xl.bg-white:not(.polaroid-card),
 main .rounded-3xl.bg-creamSoft,
 .member-tile {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.43)) !important;
-  backdrop-filter: blur(20px) saturate(145%);
-  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  backdrop-filter: blur(8px) saturate(130%);
+  -webkit-backdrop-filter: blur(8px) saturate(130%);;
   border: 1px solid var(--aurora-border);
   box-shadow: var(--aurora-shadow);
 }
@@ -426,7 +369,6 @@ button:active {
 
 /* Tombol putih transparan */
 button.bg-white:not(.member-tile),
-#toggle3DBtn,
 #prevMemberBtn,
 #nextMemberBtn,
 #polPrevBtn {
@@ -592,44 +534,20 @@ html #kas .bayar {
 }
 
 /* ==================================================
-   PRELOADER
-   ================================================== */
-#preloader {
-  background:
-    radial-gradient(ellipse at 15% 20%, #d9ccff, transparent 55%),
-    radial-gradient(ellipse at 85% 45%, #b6f1e3, transparent 50%),
-    radial-gradient(ellipse at 25% 90%, #ffd8eb, transparent 50%), #f5f4ff !important;
-}
-
-#preloader h2 {
-  background: var(--aurora-gradient);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ==================================================
    WARNA LOGO
    ================================================== */
-#navbar svg [stroke='#0D4F2E'],
-#preloader svg [stroke='#0D4F2E'] {
+#navbar svg [stroke='#0D4F2E'] {
   stroke: #7955e8;
 }
 
-#navbar svg [fill='#0A2416'],
-#preloader svg [fill='#0A2416'] {
+#navbar svg [fill='#0A2416'] {
   fill: #426edb;
 }
 
-#navbar svg [fill='#C78306'],
-#preloader svg [fill='#C78306'] {
+#navbar svg [fill='#C78306'] {
   fill: #14b8a6;
 }
 
-#preloader svg [stroke='#C78306'] {
-  stroke: #14b8a6;
-}
 
 /* ==================================================
    FOOTER
@@ -698,7 +616,7 @@ footer.bg-forest {
     rgba(255, 255, 255, 0.3) 100%
   );
   --glass-border: rgba(255, 255, 255, 0.78);
-  --glass-blur: blur(18px) saturate(180%);
+  --glass-blur: blur(8px) saturate(140%);
   --glass-shadow:
 
     /* Bayangan luar */
@@ -721,12 +639,15 @@ footer.bg-forest {
   right: 3%;
   width: auto;
   background: var(--glass-bg) !important;
-  backdrop-filter: blur(30px) saturate(190%);
-  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
   border: 1px solid var(--glass-border) !important;
   border-radius: 40px;
   box-shadow: var(--glass-shadow);
-  transition: all var(--glass-transition);
+  transition:
+  top 0.3s ease,
+  background-color 0.3s ease,
+  box-shadow 0.3s ease;
 }
 
 /* Navbar ketika di-scroll */
@@ -801,12 +722,10 @@ footer.bg-forest {
 /* ==================================================
    CLEAR LIQUID GLASS BUTTON
    ================================================== */
-#toggle3DBtn,
 #prevMemberBtn,
 #nextMemberBtn,
 #polPrevBtn,
-#mobileMenuBtn,
-#replayIntroBtn {
+#mobileMenuBtn {
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -821,7 +740,6 @@ footer.bg-forest {
 }
 
 /* Pantulan cahaya pada permukaan tombol */
-#toggle3DBtn::before,
 #prevMemberBtn::before,
 #nextMemberBtn::before,
 #polPrevBtn::before,
@@ -844,14 +762,12 @@ footer.bg-forest {
 
 /* Efek cahaya ketika disentuh cursor */
 @media (hover: hover) {
-  #toggle3DBtn:hover::before,
   #prevMemberBtn:hover::before,
   #nextMemberBtn:hover::before,
   #polPrevBtn:hover::before,
   #mobileMenuBtn:hover::before {
     transform: translateX(120%);
   }
-  #toggle3DBtn:hover,
   #prevMemberBtn:hover,
   #nextMemberBtn:hover,
   #polPrevBtn:hover {
@@ -863,7 +779,6 @@ footer.bg-forest {
 }
 
 /* Efek kenyal ketika ditekan */
-#toggle3DBtn:active,
 #prevMemberBtn:active,
 #nextMemberBtn:active,
 #polPrevBtn:active {
@@ -875,7 +790,6 @@ footer.bg-forest {
 /* ==================================================
    COLORED LIQUID GLASS BUTTON
    ================================================== */
-#navbar a.bg-forest,
 #hero a.bg-forest,
 #memberDetailBtn,
 #polNextBtn,
@@ -900,7 +814,6 @@ footer.bg-forest {
 }
 
 /* Efek pantulan */
-#navbar a.bg-forest::before,
 #hero a.bg-forest::before,
 #memberDetailBtn::before {
   content: '';
@@ -912,14 +825,12 @@ footer.bg-forest {
   transition: transform 0.85s ease;
 }
 
-#navbar a.bg-forest:hover::before,
 #hero a.bg-forest:hover::before,
 #memberDetailBtn:hover::before {
   transform: translateX(120%);
 }
 
 @media (hover: hover) {
-  #navbar a.bg-forest:hover,
   #hero a.bg-forest:hover,
   #memberDetailBtn:hover {
     transform: translateY(-3px) scale(1.04);
@@ -929,7 +840,6 @@ footer.bg-forest {
   }
 }
 
-#navbar a.bg-forest:active,
 #hero a.bg-forest:active,
 #memberDetailBtn:active {
   transform: scale(0.95);
@@ -988,20 +898,31 @@ footer.bg-forest {
    ================================================== */
 #filosofi .rounded-3xl.bg-white,
 #filosofi .rounded-3xl.bg-creamSoft,
-#anggota .rounded-3xl.bg-white,
-#anggota .member-tile {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.3)) !important;
-  backdrop-filter: blur(24px) saturate(170%);
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
+#anggota .rounded-3xl.bg-white {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72),
+    rgba(255, 255, 255, 0.42)
+  ) !important;
+
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+
   border: 1px solid rgba(255, 255, 255, 0.85);
+
   box-shadow:
-    0 10px 35px rgba(76, 80, 140, 0.08),
-    inset 0 2px 3px rgba(255, 255, 255, 0.95),
-    inset 2px 0 4px rgba(255, 255, 255, 0.35),
-    inset 0 -2px 5px rgba(255, 255, 255, 0.25);
+    0 6px 18px rgba(76, 80, 140, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
+
   transition:
-    transform var(--glass-transition),
-    box-shadow var(--glass-transition);
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Kartu anggota ringan */
+#anggota .member-tile {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* Efek ketika cursor berada di atas kartu */
@@ -1026,12 +947,17 @@ footer.bg-forest {
    LIQUID GLASS KAS & MODAL
    ================================================== */
 html #kas .kotak {
-  background: rgba(255, 255, 255, 0.52);
-  backdrop-filter: blur(25px) saturate(160%);
-  -webkit-backdrop-filter: blur(25px) saturate(160%);
+  background: rgba(255, 255, 255, 0.65);
+
+  backdrop-filter: blur(8px) saturate(130%);
+  -webkit-backdrop-filter: blur(8px) saturate(130%);
+
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 28px;
-  box-shadow: var(--glass-shadow);
+
+  box-shadow:
+    0 6px 18px rgba(76, 80, 140, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8);
 }
 
 html #kas input {
@@ -1054,15 +980,15 @@ html #kas input:focus {
 #memberModal,
 #journalModal {
   background: rgba(35, 40, 75, 0.18) !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 #memberModal .modal-panel,
 #journalModal .modal-panel {
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.91), rgba(244, 245, 255, 0.78)) !important;
-  backdrop-filter: blur(35px) saturate(180%);
-  -webkit-backdrop-filter: blur(35px) saturate(180%);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 32px;
   box-shadow:
@@ -1099,7 +1025,6 @@ html #kas input:focus {
     animation: none;
   }
   #navbar,
-  #toggle3DBtn,
   #hero a.bg-forest,
   #anggota .member-tile {
     transition: none;
@@ -1209,12 +1134,6 @@ html #kas input:focus {
     line-height: 1.2;
   }
 
-  /* Tombol jumlah anggota */
-  #navbar > div:first-child a[href='#anggota'] {
-    font-size: 11px !important;
-    padding: 8px 12px !important;
-    white-space: nowrap;
-  }
   #mobileMenuBtn {
     width: 36px;
     height: 36px;
@@ -1237,16 +1156,10 @@ html #kas input:focus {
     width: auto;
     margin-inline: 24px;
   }
-  #replayIntroBtn {
-    display: none !important;
-  }
 }
 
 /* HP layar kecil */
 @media screen and (max-width: 374px) {
-  #navbar > div:first-child a[href='#anggota'] {
-    display: none !important;
-  }
   #navbar a[href='#hero'] > span:last-child {
     font-size: 13px !important;
   }
@@ -1294,14 +1207,6 @@ html #kas input:focus {
     gap: 20px !important;
   }
 
-  /* Tombol sejajar */
-  #hero h1 + div > div {
-    display: grid !important;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 10px !important;
-    width: 100%;
-  }
-  #toggle3DBtn,
   #hero a[href='#filosofi'] {
     width: 100%;
     min-height: 46px;
@@ -1310,7 +1215,6 @@ html #kas input:focus {
     font-size: 12px !important;
     white-space: nowrap;
   }
-  #toggle3DBtn svg,
   #hero a[href='#filosofi'] svg {
     width: 16px;
     height: 16px;
@@ -1345,21 +1249,8 @@ html #kas input:focus {
     gap: 5px !important;
   }
 
-  /* Mengurangi kedalaman animasi 3D */
-  #heroStage.exploded .hero-3d-wrap {
-    transform: rotateX(10deg) rotateY(-6deg) scale(0.92);
-  }
-  #heroStage.exploded .layer-top {
-    transform: translateZ(35px) translateY(-8px);
-  }
 }
 
-/* HP yang sangat kecil */
-@media screen and (max-width: 359px) {
-  #hero h1 + div > div {
-    grid-template-columns: 1fr;
-  }
-}
 
 /* ==================================================
    MOBILE STATISTICS
@@ -1385,8 +1276,8 @@ html #kas input:focus {
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.85);
     box-shadow:
-      0 5px 15px rgba(100, 90, 170, 0.07),
-      inset 0 2px 2px rgba(255, 255, 255, 0.9);
+      0 4px 12px rgba(89, 75, 160, 0.07),
+     inset 0 1px 2px rgba(255, 255, 255, 0.85);
   }
   #heroStage + div > div p:first-child {
     font-size: clamp(17px, 4.8vw, 21px) !important;
@@ -1709,8 +1600,8 @@ html #kas input:focus {
   z-index: 10000;
   padding: 24px;
   background: rgba(15, 18, 40, 0.55) !important;
-  backdrop-filter: blur(25px) saturate(145%);
-  -webkit-backdrop-filter: blur(25px) saturate(145%);
+  backdrop-filter: blur(6px) saturate(130%);
+  -webkit-backdrop-filter: blur(6px) saturate(130%);
   transition:
     opacity 0.35s ease,
     visibility 0.35s ease;
@@ -1727,8 +1618,8 @@ html #kas input:focus {
   overscroll-behavior: contain;
   border-radius: 34px !important;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(239, 241, 255, 0.86)) !important;
-  backdrop-filter: blur(35px) saturate(170%);
-  -webkit-backdrop-filter: blur(35px) saturate(170%);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.8);
   box-shadow:
     0 35px 100px rgba(10, 20, 65, 0.32),
@@ -2257,7 +2148,10 @@ body:has(#journalModal.open) {
   box-shadow:
     0 8px 25px rgba(89, 75, 160, 0.08),
     inset 0 2px 2px rgba(255, 255, 255, 0.9);
-  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+  transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+  box-shadow 0.3s ease,
+  border-color 0.3s ease;
 }
 
 /* Pantulan cahaya */
@@ -2349,7 +2243,7 @@ body:has(#journalModal.open) {
   cursor: pointer;
   text-align: left;
   transform: none;
-  transition: transform 0.45s ease;
+  transition: transform 0.25s ease-out;
   --folder-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 22Q0 0 22 0H112C135 0 136 32 161 32H298Q320 32 320 54V178Q320 200 298 200H22Q0 200 0 178Z'/%3E%3C/svg%3E");
 }
 
@@ -2381,34 +2275,48 @@ body:has(#journalModal.open) {
   left: 11%;
   width: 78%;
   height: 45%;
+
   object-fit: cover;
   object-position: center;
+
   border-radius: 15px;
   border: 2px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+
   z-index: 1;
-  transform: translate(calc(var(--i) * 22% - 11%), calc(-96% + var(--i) * 45%))
-    rotate(calc(var(--i) * 13deg - 6deg));
-  transition: transform 0.65s cubic-bezier(0.2, 0.85, 0.25, 1.15);
-  transition-delay: calc(var(--i) * 90ms);
   pointer-events: none;
+
+  transform:
+    translate(
+      calc(var(--i) * 18% - 9%),
+      calc(-85% + var(--i) * 35%)
+    )
+    rotate(calc(var(--i) * 12deg - 6deg));
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+  transition-delay: calc(var(--i) * 25ms);
 }
 
 /* Folder kaca bagian depan */
 #journalGrid .st-folder::after {
   height: 54%;
   z-index: 2;
+
   background: linear-gradient(
     165deg,
-    rgba(54, 57, 79, 0.66),
-    rgba(24, 26, 43, 0.9) 60%,
-    rgba(13, 15, 27, 0.98)
+    rgba(65, 68, 90, 0.82),
+    rgba(30, 32, 48, 0.94) 60%,
+    rgba(15, 17, 29, 0.98)
   );
-  backdrop-filter: blur(5px) saturate(140%);
-  -webkit-backdrop-filter: blur(5px) saturate(140%);
+
   transform-origin: bottom center;
-  transform: perspective(700px) rotateX(-12deg);
-  transition: transform 0.55s ease;
+  transform: perspective(700px) rotateX(-10deg);
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Judul dan jumlah foto */
@@ -2444,10 +2352,8 @@ body:has(#journalModal.open) {
   display: grid;
   place-items: center;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.23);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   color: white;
   font-size: 18px;
   letter-spacing: 2px;
@@ -2596,4 +2502,138 @@ body:has(#journalModal.open) {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
+}
+
+/* Merapikan scrollbar tabel uang kas */
+#kas .kotak {
+  overflow: auto;
+  border-radius: 24px;
+  clip-path: inset(0 round 24px);
+}
+
+/* Ukuran scrollbar */
+#kas .kotak::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+/* Jalur scrollbar */
+#kas .kotak::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Jarak scrollbar vertikal */
+#kas .kotak::-webkit-scrollbar-track:vertical {
+  margin-block: 20px;
+}
+
+/* Jarak scrollbar horizontal */
+#kas .kotak::-webkit-scrollbar-track:horizontal {
+  margin-inline: 20px;
+}
+
+/* Warna scrollbar */
+#kas .kotak::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    135deg,
+    #a78bfa,
+    #60a5fa,
+    #2dd4bf
+  );
+
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 100px;
+}
+
+/* Menghilangkan kotak putih di sudut */
+#kas .kotak::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ==========================================
+   LIQUID GLASS - MEMBER CONTAINER
+========================================== */
+
+#memberGrid {
+  position: relative;
+
+  padding: 20px !important;
+  border-radius: 32px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.60),
+    rgba(255, 255, 255, 0.28)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+
+  backdrop-filter: blur(8px) saturate(135%);
+  -webkit-backdrop-filter: blur(8px) saturate(135%);
+
+  box-shadow:
+    0 8px 24px rgba(80, 70, 150, 0.08),
+    inset 0 2px 3px rgba(255, 255, 255, 0.90),
+    inset 2px 0 3px rgba(255, 255, 255, 0.40),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.25);
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  scroll-padding: 20px;
+}
+
+/* Scrollbar daftar anggota */
+#memberGrid::-webkit-scrollbar {
+  width: 9px;
+}
+
+#memberGrid::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 24px;
+}
+
+#memberGrid::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #A78BFA,
+    #60A5FA,
+    #2DD4BF
+  );
+
+  border-radius: 100px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+#memberGrid::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Tampilan HP */
+@media (max-width: 767px), (pointer: coarse) {
+  #memberGrid {
+    padding: 12px !important;
+    border-radius: 24px;
+
+    background: rgba(255, 255, 255, 0.48);
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    box-shadow:
+      0 5px 15px rgba(80, 70, 150, 0.06),
+      inset 0 1px 2px rgba(255, 255, 255, 0.85);
+  }
+}
+
+/* ==========================================
+   OPTIMASI SCROLL PROGRESS
+========================================== */
+
+#scrollProgress {
+  transform-origin: left center;
+  transition: none;
+  pointer-events: none;
 }

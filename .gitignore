@@ -4,3 +4,9 @@ kas-terisi.csv
 
 # Data anggota
 /anggota/
+
+# Node.js
+node_modules/
+
+# Script kompresi lokal
+kompres.py
