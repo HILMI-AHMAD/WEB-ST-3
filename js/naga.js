@@ -18,7 +18,7 @@
   document.body.append(c);
   const g = c.getContext('2d');
   function atur() {
-    const r = window.devicePixelRatio || 1;
+    const r = Math.min(window.devicePixelRatio || 1, 1.5);
     c.width = innerWidth * r; c.height = innerHeight * r;
     g.setTransform(r, 0, 0, r, 0, 0);
   }
@@ -27,7 +27,17 @@
   const tujuan = { x: innerWidth * 0.7, y: innerHeight * 0.4 };
   const badan = Array.from({ length: N }, (_, i) => ({ x: tujuan.x + i * 6, y: tujuan.y }));
   const air = [];
-  const ikut = e => { tujuan.x = e.clientX; tujuan.y = e.clientY; };
+  let running = false;
+  let lastMove = performance.now();
+  const ikut = e => {
+    tujuan.x = e.clientX;
+    tujuan.y = e.clientY;
+    lastMove = performance.now();
+    if (!running) {
+      running = true;
+      requestAnimationFrame(gambar);
+    }
+  };
   addEventListener('pointermove', ikut);
   addEventListener('pointerdown', ikut);
   addEventListener('touchmove', e => ikut(e.touches[0]), { passive: true });
@@ -103,7 +113,9 @@
     g.beginPath(); g.ellipse(17, 0, 9, 7, 0, 0, 7); g.fill();
     [-1, 1].forEach(k => { bulat(6, k * 6, 3.8, '#fff'); bulat(7.5, k * 6, 2, '#06153a'); });
     g.restore();
-    requestAnimationFrame(gambar);
+    running = t - lastMove < 1500;
+    if (running) requestAnimationFrame(gambar);
   }
+  running = true;
   requestAnimationFrame(gambar);
 })();
