@@ -76,10 +76,11 @@ const KODE = {
       };
     });
 
-    // Sesuaikan angka "15" di halaman dengan jumlah anggota
-    document.querySelectorAll('p, span').forEach(el => {
-      const t = el.textContent.trim();
-      if (!el.children.length && (t === '15' || t === '15 Slot')) el.textContent = t.replace('15', MEMBERS.length);
+      // Sinkronisasi jumlah anggota otomatis
+
+      document.querySelectorAll('[data-total-anggota]')
+        .forEach(el => {
+      el.textContent = MEMBERS.length;
     });
 
     const DIV_COLORS = {
@@ -633,23 +634,30 @@ JOURNAL_ITEMS.forEach(item => {
           `;
         }
         return `
-          <button type="button" data-jid="${item.id}" class="journal-card text-left rounded-3xl overflow-hidden bg-white border border-forest/10 hover:border-gold hover:shadow-md transition-all group">
-            <div class="relative aspect-[16/10] overflow-hidden bg-creamSoft">
+          <button type="button" data-jid="${item.id}"
+        class="journal-card st-folder">
 
-          <div class="album-photo-count">
+    ${(item.galeri?.length ? item.galeri : [item.img])
+        .slice(0, 4)
+        .map((src, i, arr) => `
+            <img
+                src="${src}"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                style="--i:${arr.length === 1
+                    ? 0.5
+                    : i / (arr.length - 1)}">
+        `).join('')}
 
-          <i data-lucide="images" class="w-4 h-4"></i>
+    <span class="st-label">
+        <strong>${item.galeri?.length || 1} Foto</strong>
+        ${item.title}
+    </span>
 
-            <span>${item.galeri?.length || 1} Foto</span>
+    <span class="st-dots" aria-hidden="true">•••</span>
 
-           </div>
-              <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            </div>
-            <div class="p-5">
-              <p class="font-mono text-[11px] text-goldDeep uppercase tracking-[0.14em]">${item.cat} · ${item.date}</p>
-              <h4 class="text-base sm:text-lg font-bold text-forest mt-1 group-hover:text-emeraldDeep transition-colors">${item.title}</h4>
-            </div>
-          </button>
+</button>
         `;
       }).join('');
 
