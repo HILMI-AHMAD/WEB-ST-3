@@ -1,35 +1,28 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
+  <!-- Favicon ST-3 -->
+    <link
+  rel="icon"
+  type="image/svg+xml"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%237955E8'/%3E%3Cstop offset='55%25' stop-color='%23447EE4'/%3E%3Cstop offset='100%25' stop-color='%2314B8A6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='28' fill='url(%23g)'/%3E%3Ctext x='50' y='65' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='43' fill='white'%3EST3%3C/text%3E%3C/svg%3E"
+  />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ST-3 | Sains dan Teknologi 3 — UIN Malang</title>
   <meta name="description"
       content="Website resmi kelas Sains dan Teknologi 3 UIN Maulana Malik Ibrahim Malang. Ruang untuk mengenal anggota, menyimpan dokumentasi, dan mengenang perjalanan bersama." />
 
-  <!-- Google Fonts Optimized -->
-    <link rel="preconnect"
-      href="https://fonts.googleapis.com">
-
-    <link rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin>
-
-    <link
-     rel="stylesheet"
-     href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&family=Poppins:wght@400;500;600;700;800&display=swap">
+  <!-- Font Lokal ST-3 -->
+  <link rel="stylesheet" href="css/fonts.css">
 
   <!-- Tailwind CSS Lokal -->
   <link rel="stylesheet" href="css/tailwind.min.css" />
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<!-- Lucide Icons Lokal -->
+<script defer src="js/icons.min.js"></script>
 
-  <!-- Leaflet CSS & JS (untuk Peta Interaktif tanpa API key) -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-  <link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="antialiased selection:bg-emeraldDeep selection:text-cream">
 
@@ -53,9 +46,9 @@
       <!-- Tengah: Nav Links (Desktop) -->
       <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6 lg:gap-8 text-[13.5px] font-medium text-forest/75">
         <a href="#hero" data-section="hero" class="nav-link active hover:text-forest transition-colors">Beranda</a>
-        <a href="#filosofi" data-section="filosofi" class="nav-link hover:text-forest transition-colors">Identitas</a>
+        <a href="#Identitas" data-section="Identitas" class="nav-link hover:text-forest transition-colors">Identitas</a>
         <a href="#anggota" data-section="anggota" class="nav-link hover:text-forest transition-colors">Anggota</a>
-        <a href="#program" data-section="program" class="nav-link hover:text-forest transition-colors">Uang Kas</a>
+        <a href="#UangKas" data-section="UangKas" class="nav-link hover:text-forest transition-colors">Uang Kas</a>
         <a href="#jurnal" data-section="jurnal" class="nav-link hover:text-forest transition-colors">Jurnal</a>
         <a href="#lokasi" data-section="lokasi" class="nav-link hover:text-forest transition-colors">Lokasi</a>
       </nav>
@@ -69,9 +62,9 @@
     <div id="mobileMenu" class="hidden md:hidden bg-cream/95 backdrop-blur-md border-b border-forest/10 px-5 py-4">
       <div class="flex flex-col gap-3 text-sm font-medium text-forest">
         <a href="#hero" class="mobile-nav-link py-1">Beranda</a>
-        <a href="#filosofi" class="mobile-nav-link py-1">Identitas</a>
+        <a href="#Identitas" class="mobile-nav-link py-1">Identitas</a>
         <a href="#anggota" class="mobile-nav-link py-1">Anggota</a>
-        <a href="#program" class="mobile-nav-link py-1">Uang Kas</a>
+        <a href="#UangKas" class="mobile-nav-link py-1">Uang Kas</a>
         <a href="#jurnal" class="mobile-nav-link py-1">Jurnal</a>
         <a href="#lokasi" class="mobile-nav-link py-1">Lokasi</a>
       </div>
@@ -90,9 +83,9 @@
   <!-- Floating Vertical Navigation Dots (Desktop) -->
   <aside aria-label="Indikator bagian halaman" class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-2.5">
     <a href="#hero" data-dot="hero" title="Beranda" class="dot-nav-btn active w-2 h-2 rounded-full bg-forest/25 hover:bg-forest/60"></a>
-    <a href="#filosofi" data-dot="filosofi" title="Filosofi" class="dot-nav-btn w-2 h-2 rounded-full bg-forest/25 hover:bg-forest/60"></a>
+    <a href="#Identitas" data-dot="Identitas" title="Identitas" class="dot-nav-btn w-2 h-2 rounded-full bg-forest/25 hover:bg-forest/60"></a>
     <a href="#anggota" data-dot="anggota" title="Anggota" class="dot-nav-btn w-2 h-2 rounded-full bg-forest/25 hover:bg-forest/60"></a>
-    <a href="#program" data-dot="program" title="Uang Kas" class="dot-nav-btn w-2 h-2 rounded-full bg-forest/25 hover:bg-forest/60"></a>
+    <a href="#UangKas" data-dot="UangKas" title="Uang Kas" class="dot-nav-btn w-2 h-2 rounded-full bg-forest/25 hover:bg-forest/60"></a>
     <a href="#jurnal" data-dot="jurnal" title="Jurnal" class="dot-nav-btn w-2 h-2 rounded-full bg-forest/25 hover:bg-forest/60"></a>
     <a href="#lokasi" data-dot="lokasi" title="Lokasi" class="dot-nav-btn w-2 h-2 rounded-full bg-forest/25 hover:bg-forest/60"></a>
   </aside>
@@ -136,15 +129,34 @@
           <div class="relative rounded-3xl">
             <!-- Base shadow layer -->
             <div class="layer-base relative overflow-hidden rounded-3xl border border-forest/15 bg-white shadow-xl aspect-[16/9] sm:aspect-[21/10]">
+              <picture>
+              <source
+               type="image/webp"
+               srcset="
+                images/hero/st3-640.webp 640w,
+                images/hero/st3-960.webp 960w,
+               images/hero/st3-1280.webp 1280w,
+                 images/hero/st3-1920.webp 1920w
+                  "
+                  sizes="
+                   (max-width: 639px) calc(100vw - 32px),
+                   (max-width: 1023px) calc(100vw - 48px),
+                   (max-width: 1231px) calc(100vw - 80px),
+                    1152px
+                    "
+                    />
+
               <img
-                src="IMG_9947.jpg"
-               alt="Foto bersama keluarga Sains dan Teknologi 3 UIN Malang"
-               width="2000"
-               height="1125"
-               fetchpriority="high"
+             src="IMG_9947.jpg"
+              alt="Foto bersama keluarga Sains dan Teknologi 3 UIN Malang"
+              width="2000"
+              height="1125"
+              fetchpriority="high"
+              loading="eager"
               decoding="async"
               class="w-full h-full object-cover"
-/>
+                 />
+              </picture>
               <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-forest/10 to-transparent"></div>
             </div>
 

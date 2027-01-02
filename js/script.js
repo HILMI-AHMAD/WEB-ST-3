@@ -59,6 +59,19 @@ const KODE = {
   PSI: 'PSI',
 };
 const urut = {};
+// Daftar foto anggota yang tersedia
+const fotoTersedia = new Set([
+  'hilmi ahmad',
+  'm. yassir ali azizi',
+  'muhammad rizki abdullah',
+  'muhammad wildan al rasyid',
+  'muhammad zukhrufusurur'
+]);
+
+// Foto masih tersimpan di laptop
+const fotoLokal = ['localhost', '127.0.0.1'].includes(
+  window.location.hostname
+);
 const MEMBERS = DAFTAR.map(([name, role, div]) => {
   urut[div] = (urut[div] || 0) + 1;
   return {
@@ -72,7 +85,9 @@ const MEMBERS = DAFTAR.map(([name, role, div]) => {
       .map((k) => k[0])
       .join('')
       .toUpperCase(),
-    foto: `anggota/${name.toLowerCase()}.jpg`,
+    foto: fotoLokal && fotoTersedia.has(name.toLowerCase())
+  ? `anggota/${name.toLowerCase()}.jpg`
+  : null,
   };
 });
 
@@ -402,8 +417,10 @@ function updatePreviewCard() {
   };
   img.onerror = () => img.remove();
   document.getElementById('prevInitial').parentElement.parentElement.style.visibility = '';
+  if (m.foto) {
   img.src = m.foto;
   card.prepend(img);
+  }
   document.getElementById('prevName').textContent = m.name;
   document.getElementById('prevRole').textContent = m.role;
   document.getElementById('memberCounter').textContent =
@@ -418,7 +435,17 @@ function renderMemberGrid() {
       return `
           <button type="button" data-idx="${idx}" class="member-tile text-left rounded-2xl overflow-hidden border transition-all bg-white group ${selected ? 'border-gold ring-2 ring-gold/40 shadow-md -translate-y-0.5' : 'border-forest/10 hover:border-forest/30'}">
             <div class="starburst-${m.div.toLowerCase()} aspect-[4/3] p-3 flex flex-col justify-between text-white relative">
-              <img loading="lazy" decoding="async" src="${m.foto}" alt="${m.name}" onload="this.parentElement.children[2].remove()" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover object-top" />
+              ${m.foto ? `
+              <img
+               loading="lazy"
+               decoding="async"
+               src="${m.foto}"
+               alt="${m.name}"
+               onload="this.parentElement.children[2].remove()"
+               onerror="this.remove()"
+               class="absolute inset-0 w-full h-full object-cover object-top"
+                  />
+              ` : ''}
               <div class="relative flex items-center justify-between">
                 <span class="font-mono text-[9.5px] bg-black/25 px-2 py-0.5 rounded-full uppercase">${m.div}</span>
                 <span class="font-mono text-[9.5px] opacity-80">${m.code}</span>
@@ -1022,6 +1049,36 @@ let streetLayer = null;
 let mapLocked = true;
 
 const coords = [-7.950603547264642, 112.60687631511038];
+// Optimasi pemuatan Leaflet
+async function loadLeaflet() {
+  if (window.L) return;
+
+  const base = 'https://unpkg.com/leaflet@1.9.4/dist/';
+
+  await Promise.all([
+    new Promise((resolve, reject) => {
+      const css = document.createElement('link');
+
+      css.rel = 'stylesheet';
+      css.href = base + 'leaflet.css';
+      css.onload = resolve;
+      css.onerror = reject;
+
+      document.head.appendChild(css);
+    }),
+
+    new Promise((resolve, reject) => {
+      const js = document.createElement('script');
+
+      js.src = base + 'leaflet.js';
+      js.async = true;
+      js.onload = resolve;
+      js.onerror = reject;
+
+      document.head.appendChild(js);
+    })
+  ]);
+}
 function initMap() {
   try {
     if (typeof L === 'undefined') throw new Error('Leaflet tidak tersedia');
@@ -1118,12 +1175,32 @@ window.addEventListener('DOMContentLoaded', () => {
   renderPolaroids();
   renderJournalSection();
   updateScrollEffects();
-  const mapObserver = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
+// Muat peta ketika mendekati bagian lokasi
+const mapElement = document.getElementById('map');
+
+if (mapElement) {
+  const mapObserver = new IntersectionObserver(
+    async ([entry]) => {
+      if (!entry.isIntersecting) return;
+
       mapObserver.disconnect();
-      initMap();
+
+      try {
+        await loadLeaflet();
+        initMap();
+      } catch (error) {
+        console.error('Gagal memuat Leaflet:', error);
+
+        mapElement.textContent =
+          'Peta belum dapat dimuat. Silakan gunakan tombol Google Maps.';
+      }
+    },
+    {
+      rootMargin: '800px'
     }
-  }, { rootMargin: '400px' });
-  mapObserver.observe(document.getElementById('map'));
+  );
+
+  mapObserver.observe(mapElement);
+}
   if (window.lucide) lucide.createIcons();
 });

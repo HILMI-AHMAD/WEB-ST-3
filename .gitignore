@@ -10,3 +10,9 @@ node_modules/
 
 # Script kompresi lokal
 kompres.py
+
+# Optimasi foto utama
+hero.py
+
+# Script optimasi font
+font.py
